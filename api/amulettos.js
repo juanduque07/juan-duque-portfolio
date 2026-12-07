@@ -25,7 +25,9 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (!authorized(req)) return res.status(401).json({ error: 'unauthorized' });
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ error: 'storage' });
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) {
+    return res.status(503).json({ error: 'storage', env: Object.keys(process.env).filter((k) => /BLOB|OIDC/.test(k)) });
+  }
   try {
     if (req.method === 'GET') {
       const out = {};
