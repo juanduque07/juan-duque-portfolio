@@ -5,11 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Amulettos · Buyer personas y customer journey</title>
+<title>Amulettos · Diciembre 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,900&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#F6F6F3;--ink:#0C0C14;--gray:#5A5B6E;--line:#D9D9E3;--card:#FFFFFF;--cob:#2131FF;--lima:#CBFF3D;--red:#FF3A17;--black:#0C0C14}
+/* parrilla */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F6F3,#0C0C14);--ink:light-dark(#0C0C14,#F6F6F3);--gray:light-dark(#5A5B6E,#A4A5B8);
+--line:light-dark(#D9D9E3,#2A2B3A);--card:light-dark(#FFFFFF,#16172A);
+--cob:#2131FF;--lima:#CBFF3D;--red:#FF3A17;--black:#0C0C14;--paper:#F6F6F3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"DM Mono",ui-monospace,monospace;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.kick{display:flex;align-items:center;gap:10px;color:var(--gray)}
+.kick::before{content:"";width:22px;height:2px;background:currentColor}
+h1,h2{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:.86;letter-spacing:-.035em}
+h1{font-size:clamp(52px,10vw,148px)}
+h2{font-size:clamp(34px,5.4vw,72px)}
+.it{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-stretch:100%;font-size:1.08em;line-height:.9}
+header.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:22px 0 0;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
+.stat{padding:14px 12px 8px 0;border-right:1px solid var(--line)}.stat:last-child{border-right:0;padding-left:12px}.stat:nth-child(2){padding-left:12px}
+.stat b{display:block;font-weight:900;font-stretch:118%;font-size:clamp(44px,6vw,80px);line-height:.9;letter-spacing:-.04em}
+.funnel{margin-top:18px}
+.fbar{display:flex;height:44px;border-radius:999px;overflow:hidden;margin-top:8px}
+.fbar span{display:flex;align-items:center;padding:0 14px;font-family:"DM Mono",monospace;font-size:12px;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-family:"DM Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line)}
+.t-post{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.t-reel{background:var(--cob);color:#fff;border-color:var(--cob)}
+.t-story{background:var(--lima);color:var(--black);border-color:var(--lima)}
+/* calendario */
+.cal{margin-top:28px;border-top:3px solid var(--ink)}
+.dow,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow div{padding:10px 8px;color:var(--gray)}
+.day{min-height:150px;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:10px 8px 12px;display:flex;flex-direction:column;gap:6px;position:relative}
+.day:nth-child(7n){border-right:0}
+.day.off{opacity:.28}
+.dn{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.dn b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:34px;line-height:1}
+.flag{font-family:"DM Mono",monospace;font-size:10px;text-transform:uppercase;text-align:right;line-height:1.2;color:var(--red)}
+.tile{all:unset;cursor:pointer;display:block;border-radius:14px;padding:8px 9px;font-size:13px;line-height:1.25;font-weight:500;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}.tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tile small{display:flex;justify-content:space-between;font-family:"DM Mono",monospace;font-size:10px;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.tile.t-post{box-shadow:0 1px 0 var(--line)}
+.feria{background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--red) 7%,transparent) 10px 20px)}
+/* flow */
+.cob{background:var(--cob);color:#fff}
+.cob .kick{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px}
+.step{border-top:6px solid #fff;padding-top:16px}
+.step .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:64px;line-height:.8;color:var(--lima)}
+.step h3{margin:10px 0 6px;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:22px;letter-spacing:-.02em;line-height:.95}
+.step p{margin:0;opacity:.92}
+/* lista */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.filters button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:110px 120px minmax(0,1fr) minmax(0,.55fr);gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:start;scroll-margin-top:20px}
+.row.hl{background:color-mix(in srgb,var(--lima) 30%,transparent);border-radius:16px;padding-inline:12px;margin-inline:-12px}
+.row .d{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;line-height:1}
+.row .d small{display:block;font-family:"DM Mono",monospace;font-style:normal;font-size:11px;text-transform:uppercase;color:var(--gray);margin-top:4px}
+.row h4{margin:0 0 4px;font-weight:900;font-stretch:112%;font-size:19px;text-transform:uppercase;letter-spacing:-.015em;line-height:1}
+.row p{margin:0;color:var(--ink)}
+.cta{font-family:"Instrument Serif",serif;font-style:italic;font-size:21px;line-height:1.15}
+.cta::before{content:"CTA";display:block;font:500 11px "DM Mono",monospace;color:var(--gray);margin-bottom:4px}
+.fn{display:inline-block;margin-top:6px;font:500 11px "DM Mono",monospace;padding:3px 8px;border-radius:999px;border:1px solid var(--ink)}
+.fn.BOFU{background:var(--ink);color:var(--bg)}
+.fn.TOFU{border-color:var(--red);color:var(--red)}
+/* supuestos */
+.dark{background:var(--black);color:var(--paper);border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
+.dark .kick{color:#A4A5B8}
+.dark ol{margin:0;padding:0;list-style:none;counter-reset:q}
+.dark li{counter-increment:q;padding:16px 0 16px 52px;border-top:1px solid #2A2B3A;position:relative}
+.dark li::before{content:counter(q);position:absolute;left:0;top:10px;font-family:"Instrument Serif",serif;font-style:italic;font-size:40px;line-height:1;color:var(--lima)}
+.sig{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(28px,4vw,52px);line-height:1;margin:0}
+footer{padding:28px max(5vw,16px) 48px;color:var(--gray);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.dark{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:90px minmax(0,1fr)}.row .ty{display:none}.row .cta{grid-column:2}}
+@media(max-width:760px){.dow{display:none}.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0;border-right:0}.day.off{display:none}.dn b{font-size:28px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:32px}
+.rules div{border-top:3px solid var(--ink);padding-top:12px}
+.rules h3{margin:0 0 6px;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:18px;letter-spacing:-.015em;line-height:1}
+.rules p{margin:0;color:var(--gray)}
+.sc{margin-top:36px;border-top:3px solid var(--ink)}
+.sr{display:grid;grid-template-columns:96px minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.9fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.sr.h{padding:10px 0;color:var(--gray)}
+.sr .tm{font-family:"DM Mono",monospace;font-size:13px}
+.sr b{font-weight:900;text-transform:uppercase;font-stretch:112%;letter-spacing:-.01em}
+.sr .snd{font-family:"DM Mono",monospace;font-size:12px;color:var(--gray);text-transform:none}
+.sr .vo{font-family:"Instrument Serif",serif;font-style:italic;font-size:21px;line-height:1.15}
+.sr.hd{background:color-mix(in srgb,var(--lima) 30%,transparent);border-radius:14px;padding-inline:12px;margin-inline:-12px}
+.vofull{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.vofull blockquote{margin:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+.vofull p{margin:0 0 12px}
+@media(max-width:900px){.rules,.vofull{grid-template-columns:minmax(0,1fr)}.sr{grid-template-columns:72px minmax(0,1fr)}.sr .snd,.sr .vo{grid-column:2}.sr.h{display:none}}
+/* formulario */
+:root{color-scheme:light;--bg:#F6F6F3;--ink:#0C0C14;--gray:#5A5B6E;--line:#D9D9E3;--card:#FFFFFF;--cob:#2131FF;--lima:#CBFF3D;--red:#FF3A17;--black:#0C0C14;--paper:#F6F6F3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
@@ -71,12 +170,15 @@ textarea:disabled,select:disabled{opacity:.5}
 .ovc .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .ovc .go button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .ovc .go button.pri{background:var(--ink);color:var(--bg)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px}
-.steps div{border-top:3px solid var(--ink);padding-top:12px}
-.steps b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:44px;line-height:.9;color:var(--cob)}
-.steps h3{margin:6px 0 4px;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:18px;line-height:1}
-.steps p{margin:0;color:var(--gray)}
-@media(max-width:900px){.ov,.steps{grid-template-columns:minmax(0,1fr)}}
+.ovsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px}
+.ovsteps a{display:block;color:inherit;text-decoration:none;border-top:3px solid var(--ink);padding-top:12px}
+.ovsteps a:hover h3{color:var(--cob)}
+.ovsteps a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.ovsteps b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:44px;line-height:.9;color:var(--cob)}
+.ovsteps h3{margin:6px 0 4px;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:18px;line-height:1}
+.ovsteps p{margin:0;color:var(--gray)}
+@media(max-width:900px){.ov{grid-template-columns:minmax(0,1fr)}.ovsteps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.ovsteps{grid-template-columns:minmax(0,1fr)}}
 .gate{max-width:640px}
 footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 @media(max-width:900px){.howto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr);gap:6px}}
@@ -84,12 +186,12 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 </style>
 </head>
 <body>
-<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#overview">Overview</a><a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
+<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
 
 <section class="band"><div class="wrap">
-  <p class="mono kick">Amulettos · Buyer personas y customer journey</p>
-  <h1>¿De qué está hecha<span class="it">quien nos compra?</span></h1>
-  <p class="lede">Un buyer persona es el retrato de una clienta real: con nombre, rituales, miedos y una forma propia de decidir. No es “mujeres de 25 a 45 en Cali”. Construimos tres, no más, y con ellas filtramos cada contenido, cada colección y cada decisión de la tienda. Todo lo que escriban aquí se guarda solo y lo vemos todos los que tenemos este link.</p>
+  <p class="mono kick">Juan Duque × Amulettos · Diciembre 2026</p>
+  <h1>Amulettos,<span class="it">todo en un solo lugar.</span></h1>
+  <p class="lede">El calendario de contenido de diciembre, el guion del lanzamiento de Beltology Bar y las herramientas para construir juntos a nuestras clientas: sus buyer personas y sus customer journeys. Lo que escriban en las herramientas se guarda solo y lo vemos todos los que tenemos este link.</p>
 </div></section>
 
 <div id="gate" class="band" hidden><div class="wrap gate">
@@ -100,17 +202,21 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 <main id="app">
 <section class="band" id="overview" style="padding-top:0"><div class="wrap">
   <p class="mono kick">Overview · Lo que hay aquí</p>
-  <h2>Tres clientas,<span class="it">dos herramientas.</span></h2>
-  <div class="steps">
-    <div><b>01</b><h3>Buyer personas</h3><p>Una ficha de 10 secciones por cada clienta: quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></div>
-    <div><b>02</b><h3>Customer journey</h3><p>Un mapa por clienta, de la primera vez que nos ve a la recompra, con su curva emocional.</p></div>
-    <div><b>03</b><h3>Se guarda solo</h3><p>Cada cambio queda guardado y lo vemos todos con este link. Pueden llenarlo en varias sesiones y entre varias personas.</p></div>
-  </div>
+  <h2>Cuatro partes,<span class="it">una sola historia.</span></h2>
+  <nav class="ovsteps" aria-label="Partes del documento">
+    <a href="#calendario"><b>01</b><h3>Calendario</h3><p>Las 33 piezas del 11 al 31 de diciembre: posts, reels y stories, con su etapa del funnel, idea y llamado a la acción.</p></a>
+    <a href="#guion"><b>02</b><h3>Guion R1</h3><p>“El archivo”, el reel de lanzamiento de Beltology Bar: reglas de imagen, guion plano a plano, voz en off y música.</p></a>
+    <a href="#personas"><b>03</b><h3>Buyer personas</h3><p>Para llenar: una ficha de 10 secciones por cada clienta. Quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></a>
+    <a href="#journey"><b>04</b><h3>Customer journey</h3><p>Para llenar: un mapa por clienta, de la primera vez que nos ve a la recompra, con su curva emocional.</p></a>
+  </nav>
+  <p class="mono kick" style="margin-top:44px">Avance de las herramientas</p>
   <div class="ov" id="ov"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <p class="mono kick">Antes de empezar · Reglas</p>
+<div id="content"></div>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="mono kick">Herramientas para llenar · Antes de empezar</p>
   <div class="howto">
     <div><h3>Datos, no suposiciones</h3><p>Partan de lo que ya tienen: pedidos de la web, quién recompra, ciudades, ticket promedio, qué preguntan por WhatsApp y DM, y lo que se oye en la tienda.</p></div>
     <div><h3>Un vacío honesto</h3><p>Si no hay dato para un campo, déjenlo en blanco. Es mejor un persona con vacíos que uno completo con inventos.</p></div>
@@ -138,7 +244,7 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
   <div class="ptabs" id="cjtabs" role="group" aria-label="Escoger persona del journey"></div>
   <div id="cjform"></div>
 </div></section>
-<footer class="mono">Juan Duque × Amulettos · Documento de trabajo privado</footer>
+<footer class="mono">Juan Duque × Amulettos · Documento de trabajo privado · El corte de envíos de Navidad (*) está por confirmar.</footer>
 <div class="bar"><span class="mono busy" id="status" role="status">Cargando…</span><button id="dl">Descargar .doc</button></div>
 </main>
 
@@ -166,6 +272,7 @@ const EMO=["","1 · Frustrada","2 · Dudosa","3 · Neutral","4 · Ilusionada","5
 const KS="amulettos-k";
 let KEY=new URLSearchParams(location.hash.slice(1)).get("k")||sessionStorage.getItem(KS)||"";
 if(KEY){try{sessionStorage.setItem(KS,KEY)}catch(e){}}
+if(location.hash.startsWith("#k="))history.replaceState(null,"",location.pathname+"#overview");
 const app=document.getElementById("app"),gate=document.getElementById("gate");
 const statusEl=document.getElementById("status");
 const setStatus=(t,c)=>{statusEl.textContent=t;statusEl.className="mono "+(c||"")};
@@ -243,7 +350,7 @@ document.getElementById("ov").addEventListener("click",e=>{const b=e.target.clos
 let ovT=null;const ovSoon=()=>{clearTimeout(ovT);ovT=setTimeout(renderOV,400)};
 const br=s=>esc(s||"").replace(/\n/g,"<br>");
 function exportDoc(){
-  let d=`<html><head><meta charset="utf-8"><title>Amulettos · Buyer personas y customer journey</title><style>body{font-family:Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%;margin-bottom:12pt}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}th{background:#eee}</style></head><body><h1>Amulettos · Buyer personas y customer journey</h1>`;
+  let d=`<html><head><meta charset="utf-8"><title>Amulettos · Diciembre 2026</title><style>body{font-family:Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%;margin-bottom:12pt}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}th{background:#eee}</style></head><body><h1>Amulettos · Buyer personas y customer journey</h1>`;
   BP_P.forEach(p=>{const v=ST.p[p[0]]||{},j=ST.j[p[0]]||{};
     d+=`<h2>Persona ${p[0]} · ${esc(p[1])}: ${esc(p[2])}</h2>`;
     BP_S.forEach((s,i)=>{d+=`<h3>${i+1}. ${esc(s[0])}</h3><table>`+s[2].map((f,k)=>`<tr><th width="35%">${esc(f[0])}</th><td>${br(v[i+"-"+k])}</td></tr>`).join("")+`</table>`});
@@ -256,9 +363,48 @@ document.getElementById("dl").addEventListener("click",()=>{
   a.download="Amulettos_buyer_personas_journey.doc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 });
 
+
+// contenido cifrado (calendario y guion): solo se abre con la clave del link
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function openContent(){
+  const e=await fetch("contenido.json",{cache:"no-store"}).then(r=>r.json());
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(KEY),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(e.salt),iterations:e.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},k,b64(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function renderParrilla(d){
+  document.getElementById("content").innerHTML=d.html;
+  const P=d.P,FLAGS=d.FLAGS,DOW=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],LBL={post:"Post",reel:"Reel",story:"Story"};
+  const cal=document.getElementById("cal");
+  let h='<div class="dow mono">'+DOW.map(x=>`<div>${x}</div>`).join("")+'</div>';
+  for(let start=7;start<=28;start+=7){
+    h+='<div class="week">';
+    for(let dd=start;dd<start+7;dd++){
+      if(dd>31){h+='<div class="day off"></div>';continue}
+      const ds=String(dd),items=P.filter(p=>p[0]===ds),off=dd<11,feria=dd>=25&&dd<=30?" feria":"";
+      h+=`<div class="day${off?" off":""}${feria}"><div class="dn"><b>${dd}</b>${FLAGS[ds]?`<span class="flag">${esc(FLAGS[ds])}</span>`:""}</div>`+
+        items.map(p=>`<button class="tile t-${p[2]}" data-id="${esc(p[1])}" aria-label="${esc(p[1]+" "+p[4])}"><small><span>${esc(p[1])}</span><span>${esc(p[3])}</span></small>${esc(p[4])}</button>`).join("")+`</div>`;
+    }
+    h+='</div>';
+  }
+  cal.innerHTML=h;
+  const dayName=x=>DOW[(new Date(2026,11,+x).getDay()+6)%7];
+  const list=document.getElementById("list");
+  const render=f=>{list.innerHTML=P.filter(p=>f==="all"||p[2]===f).map(p=>`<div class="row" id="r-${esc(p[1])}"><div class="d">${dayName(p[0])} ${esc(p[0])}<small>${esc(p[1])}</small></div><div class="ty"><span class="chip t-${p[2]}">${LBL[p[2]]}</span><br><span class="fn ${esc(p[3])}">${esc(p[3])}</span></div><div><h4>${esc(p[4])}</h4><p>${esc(p[5])}</p></div><div class="cta">${esc(p[6])}</div></div>`).join("")};
+  render("all");
+  const btns=[...document.querySelectorAll(".filters button")];
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.setAttribute("aria-pressed",x===b));render(b.dataset.f)}));
+  cal.addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;
+    btns.forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));render("all");
+    const r=document.getElementById("r-"+t.dataset.id);document.querySelectorAll(".row.hl").forEach(x=>x.classList.remove("hl"));
+    r.classList.add("hl");r.scrollIntoView({block:"center"});});
+  if(location.hash.length>1&&!location.hash.startsWith("#k=")){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
 async function load(){
   if(!KEY){app.hidden=true;gate.hidden=false;return}
   renderBP();renderCJ();renderOV();
+  openContent().then(renderParrilla).catch(()=>{sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false});
   try{
     const r=await fetch("/api/amulettos",{headers:{"X-Key":KEY},cache:"no-store"});
     if(r.status===401){sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false;return}
