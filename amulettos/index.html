@@ -58,6 +58,25 @@ textarea:disabled,select:disabled{opacity:.5}
 .bar button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--lima);color:var(--black);cursor:pointer}
 #status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lima);margin-right:8px;vertical-align:1px}
 #status.err::before{background:var(--red)}#status.busy::before{background:#A4A5B8}
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.ovc{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.ovc .tag{display:flex;justify-content:space-between;gap:8px}
+.ovc h3{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:.9;letter-spacing:-.03em}
+.ovc .who{font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;line-height:1.1;margin:0;color:var(--gray)}
+.ovc .desc{margin:0;color:var(--gray);font-size:15px}
+.prog{display:grid;gap:4px}
+.prog .mono{display:flex;justify-content:space-between}
+.track{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.track span{display:block;height:100%;background:var(--cob);border-radius:999px}
+.ovc .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.ovc .go button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ovc .go button.pri{background:var(--ink);color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px}
+.steps div{border-top:3px solid var(--ink);padding-top:12px}
+.steps b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:44px;line-height:.9;color:var(--cob)}
+.steps h3{margin:6px 0 4px;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:18px;line-height:1}
+.steps p{margin:0;color:var(--gray)}
+@media(max-width:900px){.ov,.steps{grid-template-columns:minmax(0,1fr)}}
 .gate{max-width:640px}
 footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 @media(max-width:900px){.howto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr);gap:6px}}
@@ -65,7 +84,7 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 </style>
 </head>
 <body>
-<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
+<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#overview">Overview</a><a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
 
 <section class="band"><div class="wrap">
   <p class="mono kick">Amulettos · Buyer personas y customer journey</p>
@@ -79,8 +98,19 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 </div></div>
 
 <main id="app">
+<section class="band" id="overview" style="padding-top:0"><div class="wrap">
+  <p class="mono kick">Overview · Lo que hay aquí</p>
+  <h2>Tres clientas,<span class="it">dos herramientas.</span></h2>
+  <div class="steps">
+    <div><b>01</b><h3>Buyer personas</h3><p>Una ficha de 10 secciones por cada clienta: quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></div>
+    <div><b>02</b><h3>Customer journey</h3><p>Un mapa por clienta, de la primera vez que nos ve a la recompra, con su curva emocional.</p></div>
+    <div><b>03</b><h3>Se guarda solo</h3><p>Cada cambio queda guardado y lo vemos todos con este link. Pueden llenarlo en varias sesiones y entre varias personas.</p></div>
+  </div>
+  <div class="ov" id="ov"></div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
-  <p class="mono kick">Antes de empezar</p>
+  <p class="mono kick">Antes de empezar · Reglas</p>
   <div class="howto">
     <div><h3>Datos, no suposiciones</h3><p>Partan de lo que ya tienen: pedidos de la web, quién recompra, ciudades, ticket promedio, qué preguntan por WhatsApp y DM, y lo que se oye en la tienda.</p></div>
     <div><h3>Un vacío honesto</h3><p>Si no hay dato para un campo, déjenlo en blanco. Es mejor un persona con vacíos que uno completo con inventos.</p></div>
@@ -191,9 +221,26 @@ async function flush(){
   finally{saving=false}
 }
 window.addEventListener("beforeunload",e=>{if(Object.keys(pending).length||saving){e.preventDefault();e.returnValue=""}});
-bpForm.addEventListener("input",e=>{const t=e.target;if(!t.dataset.k||!ready)return;(ST.p[curP]=ST.p[curP]||{})[t.dataset.k]=t.value;queue("p-"+curP,t.dataset.k,t.value)});
-cjForm.addEventListener("input",e=>{const t=e.target;if(!t.dataset.k||!ready)return;(ST.j[curJ]=ST.j[curJ]||{})[t.dataset.k]=t.value;queue("j-"+curJ,t.dataset.k,t.value);if(t.tagName==="SELECT")curve()});
+bpForm.addEventListener("input",e=>{const t=e.target;if(!t.dataset.k||!ready)return;(ST.p[curP]=ST.p[curP]||{})[t.dataset.k]=t.value;queue("p-"+curP,t.dataset.k,t.value);ovSoon()});
+cjForm.addEventListener("input",e=>{const t=e.target;if(!t.dataset.k||!ready)return;(ST.j[curJ]=ST.j[curJ]||{})[t.dataset.k]=t.value;queue("j-"+curJ,t.dataset.k,t.value);if(t.tagName==="SELECT")curve();ovSoon()});
 
+
+const TOT_P=BP_S.reduce((a,s)=>a+s[2].length,0),TOT_J=CJ_S.length*(CJ_R.length+1);
+const filled=o=>Object.values(o||{}).filter(v=>String(v).trim()).length;
+function renderOV(){
+  const el=document.getElementById("ov");
+  el.innerHTML=BP_P.map(p=>{const v=ST.p[p[0]]||{},nm=(v["0-0"]||"").trim(),ap=(v["0-1"]||"").trim();
+    const fp=Math.min(filled(ST.p[p[0]]),TOT_P),fj=Math.min(filled(ST.j[p[0]]),TOT_J);
+    const bar=(l,n,t)=>`<div class="prog"><span class="mono"><span>${l}</span><span>${n} / ${t}</span></span><div class="track"><span style="width:${Math.round(n/t*100)}%"></span></div></div>`;
+    return `<div class="ovc"><div class="tag mono"><span>Persona ${p[0]}</span><span>${esc(p[1])}</span></div><h3>${esc(p[2])}</h3>`+
+      `<p class="who">${nm||ap?esc(nm+(nm&&ap?" · ":"")+ap):"Aún sin nombre"}</p><p class="desc">${esc(p[3])}</p>`+
+      bar("Persona",fp,TOT_P)+bar("Journey",fj,TOT_J)+
+      `<div class="go"><button class="pri" data-go="p" data-k="${p[0]}">Abrir persona</button><button data-go="j" data-k="${p[0]}">Abrir journey</button></div></div>`}).join("");
+}
+document.getElementById("ov").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(!b)return;
+  if(b.dataset.go==="p"){curP=b.dataset.k;renderBP();document.getElementById("bptabs").scrollIntoView({behavior:"smooth",block:"start"})}
+  else{curJ=b.dataset.k;renderCJ();document.getElementById("cjtabs").scrollIntoView({behavior:"smooth",block:"start"})}});
+let ovT=null;const ovSoon=()=>{clearTimeout(ovT);ovT=setTimeout(renderOV,400)};
 const br=s=>esc(s||"").replace(/\n/g,"<br>");
 function exportDoc(){
   let d=`<html><head><meta charset="utf-8"><title>Amulettos · Buyer personas y customer journey</title><style>body{font-family:Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%;margin-bottom:12pt}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}th{background:#eee}</style></head><body><h1>Amulettos · Buyer personas y customer journey</h1>`;
@@ -211,14 +258,14 @@ document.getElementById("dl").addEventListener("click",()=>{
 
 async function load(){
   if(!KEY){app.hidden=true;gate.hidden=false;return}
-  renderBP();renderCJ();
+  renderBP();renderCJ();renderOV();
   try{
     const r=await fetch("/api/amulettos",{headers:{"X-Key":KEY},cache:"no-store"});
     if(r.status===401){sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false;return}
     if(!r.ok)throw new Error(r.status);
     const data=await r.json();
     for(const [id,doc] of Object.entries(data)){const [t,k]=id.split("-");(t==="p"?ST.p:ST.j)[k]=doc||{}}
-    ready=true;renderBP();renderCJ();setStatus("Todo guardado");
+    ready=true;renderBP();renderCJ();renderOV();setStatus("Todo guardado");
   }catch(e){setStatus("No se pudo cargar. Recarguen la página en un momento.","err")}
 }
 load();
