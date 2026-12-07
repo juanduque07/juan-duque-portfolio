@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Amulettos · Buyer personas y customer journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,900&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F6F3;--ink:#0C0C14;--gray:#5A5B6E;--line:#D9D9E3;--card:#FFFFFF;--cob:#2131FF;--lima:#CBFF3D;--red:#FF3A17;--black:#0C0C14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"DM Mono",ui-monospace,monospace;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.kick{display:flex;align-items:center;gap:10px;color:var(--gray)}
+.kick::before{content:"";width:22px;height:2px;background:currentColor}
+h1,h2{margin:0;font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:.86;letter-spacing:-.035em}
+h1{font-size:clamp(46px,8.5vw,128px)}
+h2{font-size:clamp(34px,5.4vw,72px)}
+.it{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-stretch:100%;font-size:1.08em;line-height:.9}
+header.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+header.top a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;margin-left:14px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin:22px 0 0}
+.cob{background:var(--cob);color:#fff}.cob .kick{color:#fff}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:32px}
+.howto div{border-top:3px solid var(--ink);padding-top:12px}
+.howto h3{margin:0 0 6px;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:18px;letter-spacing:-.015em;line-height:1}
+.howto p{margin:0;color:var(--gray)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.ptabs button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pcard{background:var(--lima);color:var(--black);border-radius:24px;padding:20px 24px;margin-top:16px}
+.pcard h3{margin:6px 0 4px;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(24px,3vw,36px);line-height:.9;letter-spacing:-.03em}
+.pcard p{margin:0;max-width:70ch}
+.fsec{margin-top:28px;border-top:3px solid var(--ink)}
+.fhead{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px;padding:12px 0 6px}
+.fhead .mono{grid-row:span 2;font-size:14px;padding-top:4px}
+.fhead h3{margin:0;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:20px;letter-spacing:-.015em;line-height:1}
+.fhead p{margin:2px 0 0;color:var(--gray)}
+.fld{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:18px;padding:12px 0;border-top:1px solid var(--line)}
+.fld label b,.cj th b{display:block;font-weight:700}
+.fld small,.cj small{display:block;color:var(--gray);font-size:13px;line-height:1.35;margin-top:2px;font-weight:400}
+textarea,select{width:100%;font:15px/1.4 "Archivo",system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:44px}
+textarea:focus-visible,select:focus-visible{outline:3px solid var(--cob);outline-offset:1px}
+textarea:disabled,select:disabled{opacity:.5}
+.cjwrap{overflow-x:auto;margin-top:16px;border-top:3px solid var(--ink)}
+.cj{border-collapse:collapse;table-layout:fixed;width:1530px}
+.cj th,.cj td{vertical-align:top;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.cj col.lab{width:200px}.cj col.st{width:190px}
+.cj thead th b{font-weight:900;text-transform:uppercase;font-stretch:112%;font-size:17px;line-height:1;margin-top:4px}
+.cj td.cv{padding:6px 0}
+.cj svg{display:block;width:1330px;height:130px}
+.bar{position:sticky;bottom:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px max(5vw,16px);background:var(--black);color:#fff}
+.bar button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--lima);color:var(--black);cursor:pointer}
+#status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lima);margin-right:8px;vertical-align:1px}
+#status.err::before{background:var(--red)}#status.busy::before{background:#A4A5B8}
+.gate{max-width:640px}
+footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
+@media(max-width:900px){.howto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:560px){.howto{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
+
+<section class="band"><div class="wrap">
+  <p class="mono kick">Amulettos · Buyer personas y customer journey</p>
+  <h1>¿De qué está hecha<span class="it">quien nos compra?</span></h1>
+  <p class="lede">Un buyer persona es el retrato de una clienta real: con nombre, rituales, miedos y una forma propia de decidir. No es “mujeres de 25 a 45 en Cali”. Construimos tres, no más, y con ellas filtramos cada contenido, cada colección y cada decisión de la tienda. Todo lo que escriban aquí se guarda solo y lo vemos todos los que tenemos este link.</p>
+</div></section>
+
+<div id="gate" class="band" hidden><div class="wrap gate">
+  <h2>Link incompleto<span class="it">o vencido.</span></h2>
+  <p class="lede">Este documento es privado. Ábranlo desde el link completo que les compartió Juan.</p>
+</div></div>
+
+<main id="app">
+<section class="band" style="padding-top:0"><div class="wrap">
+  <p class="mono kick">Antes de empezar</p>
+  <div class="howto">
+    <div><h3>Datos, no suposiciones</h3><p>Partan de lo que ya tienen: pedidos de la web, quién recompra, ciudades, ticket promedio, qué preguntan por WhatsApp y DM, y lo que se oye en la tienda.</p></div>
+    <div><h3>Un vacío honesto</h3><p>Si no hay dato para un campo, déjenlo en blanco. Es mejor un persona con vacíos que uno completo con inventos.</p></div>
+    <div><h3>Frases textuales</h3><p>Escriban lo que ella diría, entre comillas. Esas frases son lo más útil del documento para el contenido y la atención.</p></div>
+    <div><h3>Validar con clientas</h3><p>Con el borrador listo, contrástenlo con 3 a 5 clientas que encajen en el perfil y ajusten hasta que suene a alguien real.</p></div>
+  </div>
+</div></section>
+
+<section class="band cob" id="personas"><div class="wrap">
+  <p class="mono kick">01 · Buyer personas</p>
+  <h2>Tres personas,<span class="it">diez preguntas.</span></h2>
+  <p class="lede">Llenen las secciones en orden: lo de arriba alimenta lo de abajo. La última sección, el insight, es la frase que usaremos como filtro.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="ptabs" id="bptabs" role="group" aria-label="Escoger persona"></div>
+  <div id="bpform"></div>
+</div></section>
+
+<section class="band cob" id="journey"><div class="wrap">
+  <p class="mono kick">02 · Customer journey</p>
+  <h2>Del primer vistazo<span class="it">a la recompra.</span></h2>
+  <p class="lede">Un mapa por persona: qué hace, piensa y siente en cada etapa, dónde nos encuentra y dónde la perdemos. Marquen de 1 a 5 cómo se siente en cada etapa y la curva se dibuja sola: los valles son las oportunidades.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="ptabs" id="cjtabs" role="group" aria-label="Escoger persona del journey"></div>
+  <div id="cjform"></div>
+</div></section>
+<footer class="mono">Juan Duque × Amulettos · Documento de trabajo privado</footer>
+<div class="bar"><span class="mono busy" id="status" role="status">Cargando…</span><button id="dl">Descargar .doc</button></div>
+</main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BP_P=[["A","Primaria","La que recompra","Sostiene la venta del mes. Compra para ella, sin que haya ocasión, y vuelve por la siguiente pieza."],["B","Ocasión y regalo","La que llega por una fecha","Navidad, cumpleaños, grado, aniversario o la Feria. Compra para alguien o para un momento."],["C","Crecimiento","La que llega por la moda","Descubre a Amulettos por Beltology, el contenido o una creadora. Entra por el look, no por la joya."]];
+const BP_S=[
+["Identificación","Que el equipo la conozca por su nombre.",[["Nombre","Un nombre propio, como si fuera una clienta real"],["Apodo interno","Una etiqueta corta para el equipo (ej.: “La coleccionista”)"],["Frase que la define","Una frase suya, en primera persona, que resuma cómo ve el mundo"],["% estimado de las ventas","Qué parte del negocio representa hoy (pedidos, no solo facturación)"]]],
+["Perfil demográfico","Su contexto de vida.",[["Edad",""],["Etapa de vida","Soltera, en pareja, con hijos pequeños, nido vacío…"],["Ciudad y zona","Cali (barrio), Bogotá, Medellín, fuera de Colombia…"],["Ocupación",""],["Ingreso mensual estimado","Personal o del hogar"],["Gasto en moda y accesorios al mes","Cuánto destina, más o menos"]]],
+["Perfil psicográfico","Lo que de verdad define cómo decide.",[["Valores centrales","3 a 5 valores que rigen sus decisiones"],["Cómo se ve a sí misma","Su autoimagen"],["Cómo quiere ser vista","La imagen que quiere proyectar"],["Personalidad","Curiosa, romántica, segura, discreta, social…"],["Aspiraciones","Qué busca en los próximos 2 o 3 años"],["Miedos","Qué evita, qué teme parecer"],["Intereses","Más allá de la moda: viajes, música, arte, salsa, deporte…"],["Relación con el dinero","Gasta sin culpa, se lo justifica, ahorra para darse un gusto…"]]],
+["Comportamiento de compra","Cómo compra hoy.",[["Frecuencia de compra","Cada cuánto compra joyería o accesorios"],["Ocasiones de compra","Para ella, regalo, evento, viaje, temporada, la Feria…"],["Qué le compra a Amulettos","Categorías y piezas: collares, aretes, faldas, Beltology…"],["Ticket promedio","Por pedido, en COP"],["Dónde compra","Web, WhatsApp, Instagram, tienda física, pop-ups"],["Sensibilidad al precio","Alta, media o baja, y cuándo se relaja"],["Otras marcas que compra","3 a 5 marcas reales con las que comparte el clóset"]]],
+["Relación con la moda y el estilo","Cómo arma su look.",[["Cómo construye su look","De dónde parte: la prenda, el accesorio, la ocasión…"],["Statement o minimal","¿Una pieza protagonista o muchas discretas?"],["Relación con lo hecho a mano y lo local","Lo valora, le da igual, le genera dudas…"],["Accesorios y cinturones","¿Usa cinturón? ¿Con qué prendas? ¿Mezcla joyas y cuero?"],["Qué busca en una pieza","Diseño, historia, la frase, el oro, el color, que sea única…"],["Quién la inspira","Personas, marcas o cuentas de estilo"]]],
+["Hábitos digitales","Dónde se entera y a quién le cree.",[["Redes principales","Y para qué usa cada una"],["Cuentas de moda y lifestyle que sigue",""],["¿Comparte sus looks?","Sí o no, en qué formato y por qué"],["Cómo descubre marcas nuevas","Instagram, amigas, TikTok, prensa, tiendas, ferias…"],["Creadoras en las que confía",""],["Cuándo y desde dónde compra","Momento del día y dispositivo"]]],
+["Decisión de compra","Del deseo al pago, en resumen. El detalle va en el customer journey.",[["Qué activa la compra","El detonante: un evento, un regalo, un post, ver la pieza puesta en alguien"],["Qué necesita ver para decidir","Fotos en uso, medidas, video, reseñas, la historia de la pieza"],["Quién influye en la decisión","Decide sola, le pregunta a una amiga, a la pareja…"],["Cómo prefiere pagar y recibir","Medio de pago, envío o recogida, tiempos"],["Qué espera después de pagar","Confirmación, seguimiento, empaque, una nota escrita a mano…"]]],
+["Frustraciones y objeciones","Lo que la frena.",[["Qué la ha decepcionado de otras marcas",""],["Qué la haría no volver a Amulettos",""],["Dudas antes de la primera compra","Precio, talla del cinturón, duración del baño de oro, envío, cambios…"],["Qué comentario en una reseña la desanimaría",""],["Qué teme al regalar","Que no le guste, la talla, quedar mal…"]]],
+["Conexión con Amulettos","Aquí se conecta con la marca y con “Hecha de…”.",[["Con qué pilar conecta más","Identidad, el lugar como origen, del dibujo al oro, lo propio se celebra"],["Qué frase o elemento la representa","Lucky, Magic, Bold, Soul, Energy, Chimba…"],["Qué pieza la enamoraría","Pensando en su perfil"],["Qué contenido la movería","Looks, cómo combinar, la historia de una pieza, bodegones, una creadora…"],["Qué tendría que sentir para volver a comprar",""],["Qué tendría que sentir para recomendarnos",""]]],
+["Insight clave","Una sola frase, que cualquiera del equipo recuerde y use como filtro.",[["Insight","Una frase, no dos"],["Cómo usarlo como filtro","Ante una decisión de contenido, producto o servicio: ¿esto le habla a ella?"]]]
+];
+const CJ_S=[["Descubre","La ve puesta en alguien, en una creadora, en un post o en una vitrina."],["Explora","Sigue la cuenta, entra a la web, compara, guarda el post."],["Decide","Escoge pieza, frase y combinación. Resuelve dudas de talla, precio y envío."],["Compra","Paga en la web, por WhatsApp o en la tienda."],["Recibe","Envío, empaque y unboxing."],["La lleva","La usa, la combina, le hacen comentarios, la comparte."],["Vuelve","Recompra, regala o recomienda."]];
+const CJ_R=[["hace","Qué hace","Acciones concretas"],["piensa","Qué piensa","Una frase suya, entre comillas"],["siente","Qué siente","La emoción, en una palabra"],["toca","Puntos de contacto","Instagram, web, WhatsApp, tienda, empaque, creadora…"],["friccion","Fricciones","Qué la frena o la molesta"],["oport","Oportunidades","Qué puede hacer Amulettos aquí"],["kpi","Cómo lo medimos","La métrica de esta etapa"]];
+const EMO=["","1 · Frustrada","2 · Dudosa","3 · Neutral","4 · Ilusionada","5 · Enamorada"];
+
+// clave de acceso: viaja en el #fragmento del link, nunca en la URL que llega al servidor
+const KS="amulettos-k";
+let KEY=new URLSearchParams(location.hash.slice(1)).get("k")||sessionStorage.getItem(KS)||"";
+if(KEY){try{sessionStorage.setItem(KS,KEY)}catch(e){}}
+const app=document.getElementById("app"),gate=document.getElementById("gate");
+const statusEl=document.getElementById("status");
+const setStatus=(t,c)=>{statusEl.textContent=t;statusEl.className="mono "+(c||"")};
+
+const ST={p:{},j:{}};
+let curP="A",curJ="A",ready=false;
+const bpForm=document.getElementById("bpform"),cjForm=document.getElementById("cjform");
+const nn=i=>String(i+1).padStart(2,"0");
+const tabs=(el,cur,fn)=>{el.innerHTML=BP_P.map(p=>`<button data-k="${p[0]}" aria-pressed="${p[0]===cur}">${p[0]} · ${esc(p[1])}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.k)}};
+const dis=()=>ready?"":" disabled";
+
+function renderBP(){
+  tabs(document.getElementById("bptabs"),curP,k=>{curP=k;renderBP()});
+  const p=BP_P.find(x=>x[0]===curP),v=ST.p[curP]||{};
+  bpForm.innerHTML=`<div class="pcard"><span class="mono">Persona ${p[0]} · ${esc(p[1])}</span><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p></div>`+
+  BP_S.map((s,i)=>`<div class="fsec"><div class="fhead"><span class="mono">${nn(i)}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`+
+    s[2].map((f,j)=>{const id=`bp-${i}-${j}`;return `<div class="fld"><label for="${id}"><b>${esc(f[0])}</b>${f[1]?`<small>${esc(f[1])}</small>`:""}</label><textarea id="${id}" data-k="${i}-${j}" rows="2"${dis()}>${esc(v[i+"-"+j]||"")}</textarea></div>`}).join("")+`</div>`).join("");
+}
+function renderCJ(){
+  tabs(document.getElementById("cjtabs"),curJ,k=>{curJ=k;renderCJ()});
+  const v=ST.j[curJ]||{},p=BP_P.find(x=>x[0]===curJ);
+  let h=`<div class="pcard"><span class="mono">Journey · Persona ${p[0]}</span><h3>${esc(p[2])}</h3></div><div class="cjwrap"><table class="cj"><colgroup><col class="lab">`+CJ_S.map(()=>`<col class="st">`).join("")+`</colgroup><thead><tr><th scope="col"><span class="mono">Etapa</span></th>`+
+    CJ_S.map((s,i)=>`<th scope="col"><span class="mono">${nn(i)}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></th>`).join("")+`</tr></thead><tbody>`;
+  h+=`<tr><th scope="row"><b>Curva emocional</b><small>Se dibuja con el nivel de abajo</small></th><td class="cv" colspan="${CJ_S.length}"><svg id="cjcurve" viewBox="0 0 1330 130" role="img" aria-label="Curva emocional del journey"></svg></td></tr>`;
+  h+=`<tr><th scope="row"><b>Nivel emocional</b><small>De 1 a 5</small></th>`+CJ_S.map((s,i)=>`<td><select data-k="nivel-${i}" aria-label="Nivel emocional en ${esc(s[0])}"${dis()}>`+EMO.map((e,n)=>`<option value="${n||""}"${String(v["nivel-"+i]||"")===String(n||"")?" selected":""}>${e||"—"}</option>`).join("")+`</select></td>`).join("")+`</tr>`;
+  h+=CJ_R.map(r=>`<tr><th scope="row"><b>${esc(r[1])}</b><small>${esc(r[2])}</small></th>`+CJ_S.map((s,i)=>`<td><textarea data-k="${r[0]}-${i}" rows="3" aria-label="${esc(r[1]+" · "+s[0])}"${dis()}>${esc(v[r[0]+"-"+i]||"")}</textarea></td>`).join("")+`</tr>`).join("");
+  cjForm.innerHTML=h+`</tbody></table></div>`;curve();
+}
+function curve(){
+  const v=ST.j[curJ]||{},svg=document.getElementById("cjcurve");if(!svg)return;const W=1330/CJ_S.length,y=n=>118-(n-1)*26;
+  const pts=CJ_S.map((s,i)=>[W*i+W/2,+v["nivel-"+i]||0]).filter(p=>p[1]).map(p=>[p[0],y(p[1])]);
+  let g=[1,2,3,4,5].map(n=>`<line x1="0" x2="1330" y1="${y(n)}" y2="${y(n)}" stroke="#D9D9E3" stroke-width="1"/>`).join("");
+  if(pts.length>1)g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#2131FF" stroke-width="3"/>`;
+  g+=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#2131FF"/>`).join("");
+  svg.innerHTML=g;
+}
+
+// guardado: cada cambio se manda al servidor (solo los campos que cambiaron)
+const pending={};let timer=null,saving=false;
+function queue(doc,k,v){(pending[doc]=pending[doc]||{})[k]=v;setStatus("Guardando…","busy");clearTimeout(timer);timer=setTimeout(flush,900)}
+async function flush(){
+  if(saving){timer=setTimeout(flush,500);return}
+  const ids=Object.keys(pending);if(!ids.length)return;
+  saving=true;
+  try{
+    for(const id of ids){
+      const changes=pending[id];delete pending[id];
+      const r=await fetch("/api/amulettos",{method:"PUT",headers:{"Content-Type":"application/json","X-Key":KEY},body:JSON.stringify({id,changes})});
+      if(!r.ok){pending[id]=Object.assign(changes,pending[id]||{});throw new Error(r.status)}
+    }
+    const t=new Date();setStatus("Guardado · "+t.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}));
+  }catch(e){setStatus("No se pudo guardar. Reintentando…","err");timer=setTimeout(flush,4000)}
+  finally{saving=false}
+}
+window.addEventListener("beforeunload",e=>{if(Object.keys(pending).length||saving){e.preventDefault();e.returnValue=""}});
+bpForm.addEventListener("input",e=>{const t=e.target;if(!t.dataset.k||!ready)return;(ST.p[curP]=ST.p[curP]||{})[t.dataset.k]=t.value;queue("p-"+curP,t.dataset.k,t.value)});
+cjForm.addEventListener("input",e=>{const t=e.target;if(!t.dataset.k||!ready)return;(ST.j[curJ]=ST.j[curJ]||{})[t.dataset.k]=t.value;queue("j-"+curJ,t.dataset.k,t.value);if(t.tagName==="SELECT")curve()});
+
+const br=s=>esc(s||"").replace(/\n/g,"<br>");
+function exportDoc(){
+  let d=`<html><head><meta charset="utf-8"><title>Amulettos · Buyer personas y customer journey</title><style>body{font-family:Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%;margin-bottom:12pt}td,th{border:1px solid #999;padding:6px;vertical-align:top;text-align:left}th{background:#eee}</style></head><body><h1>Amulettos · Buyer personas y customer journey</h1>`;
+  BP_P.forEach(p=>{const v=ST.p[p[0]]||{},j=ST.j[p[0]]||{};
+    d+=`<h2>Persona ${p[0]} · ${esc(p[1])}: ${esc(p[2])}</h2>`;
+    BP_S.forEach((s,i)=>{d+=`<h3>${i+1}. ${esc(s[0])}</h3><table>`+s[2].map((f,k)=>`<tr><th width="35%">${esc(f[0])}</th><td>${br(v[i+"-"+k])}</td></tr>`).join("")+`</table>`});
+    d+=`<h3>Customer journey · Persona ${p[0]}</h3><table><tr><th></th>`+CJ_S.map(s=>`<th>${esc(s[0])}</th>`).join("")+`</tr><tr><th>Nivel emocional</th>`+CJ_S.map((s,i)=>`<td>${esc(EMO[+j["nivel-"+i]||0])}</td>`).join("")+`</tr>`+
+      CJ_R.map(r=>`<tr><th>${esc(r[1])}</th>`+CJ_S.map((s,i)=>`<td>${br(j[r[0]+"-"+i])}</td>`).join("")+`</tr>`).join("")+`</table>`;});
+  return d+`</body></html>`;
+}
+document.getElementById("dl").addEventListener("click",()=>{
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿",exportDoc()],{type:"application/msword"}));
+  a.download="Amulettos_buyer_personas_journey.doc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+async function load(){
+  if(!KEY){app.hidden=true;gate.hidden=false;return}
+  renderBP();renderCJ();
+  try{
+    const r=await fetch("/api/amulettos",{headers:{"X-Key":KEY},cache:"no-store"});
+    if(r.status===401){sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false;return}
+    if(!r.ok)throw new Error(r.status);
+    const data=await r.json();
+    for(const [id,doc] of Object.entries(data)){const [t,k]=id.split("-");(t==="p"?ST.p:ST.j)[k]=doc||{}}
+    ready=true;renderBP();renderCJ();setStatus("Todo guardado");
+  }catch(e){setStatus("No se pudo cargar. Recarguen la página en un momento.","err")}
+}
+load();
+}
+</script>
+</body>
+</html>
