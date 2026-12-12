@@ -170,7 +170,7 @@ textarea:disabled,select:disabled{opacity:.5}
 .ovc .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .ovc .go button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .ovc .go button.pri{background:var(--ink);color:var(--bg)}
-.ovsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px}
+.ovsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px}
 .ovsteps a{display:block;color:inherit;text-decoration:none;border-top:3px solid var(--ink);padding-top:12px}
 .ovsteps a:hover h3{color:var(--cob)}
 .ovsteps a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
@@ -181,17 +181,47 @@ textarea:disabled,select:disabled{opacity:.5}
 @media(max-width:560px){.ovsteps{grid-template-columns:minmax(0,1fr)}}
 .gate{max-width:640px}
 footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
+/* piezas */
+.pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
+.pzc{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
+.pzc.hl{outline:3px solid var(--lima);outline-offset:10px;border-radius:4px}
+.pzm{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/5}
+.pzm.reel,.pzm.story{aspect-ratio:9/16;max-height:640px}
+.pzm img,.pzm video{width:100%;height:100%;object-fit:cover;display:block}
+.pzm .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;color:var(--gray);background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--cob) 6%,transparent) 12px 24px)}
+.pzm .ph b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:30px;line-height:1;color:var(--ink)}
+.pzm .sl{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+.pzm .sl>*{flex:0 0 100%;scroll-snap-align:start}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5}.dots i.on{opacity:1}
+.pzh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pzh h3{margin:0;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:20px;letter-spacing:-.015em;line-height:1}
+.st{font:500 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;border:1px solid var(--ink);white-space:nowrap}
+.st.listo{background:var(--lima);color:var(--black);border-color:var(--lima)}
+.st.publicada{background:var(--ink);color:var(--bg)}
+.cap{white-space:pre-wrap;font-size:17px;line-height:1.45;margin:0;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.cap .hs{display:block;margin-top:12px;color:var(--cob);font-size:15px}
+.pzs{border-left:3px solid var(--lima);padding:4px 0 4px 14px;color:var(--ink)}
+.pzs small{display:block;font:500 11px "DM Mono",monospace;text-transform:uppercase;color:var(--gray);margin-bottom:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.acts button.pri{background:var(--ink);color:var(--bg)}
+.acts button:disabled{opacity:.35;cursor:default}
+.acts button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tile.has::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--bg)}
+.tile{position:relative}
+.pzempty{color:var(--gray);margin-top:24px}
 @media(max-width:900px){.howto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr);gap:6px}}
 @media(max-width:560px){.howto{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
+<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#piezas">Piezas</a><a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
 
 <section class="band"><div class="wrap">
   <p class="mono kick">Juan Duque × Amulettos · Diciembre 2026</p>
   <h1>Amulettos,<span class="it">todo en un solo lugar.</span></h1>
-  <p class="lede">El calendario de contenido de diciembre, el guion del lanzamiento de Beltology Bar y las herramientas para construir juntos a nuestras clientas: sus buyer personas y sus customer journeys. Lo que escriban en las herramientas se guarda solo y lo vemos todos los que tenemos este link.</p>
+  <p class="lede">El calendario de contenido de diciembre, el guion del lanzamiento de Beltology, las piezas listas para publicar y las herramientas para construir juntos a nuestras clientas: sus buyer personas y sus customer journeys. Lo que escriban en las herramientas se guarda solo y lo vemos todos los que tenemos este link.</p>
 </div></section>
 
 <div id="gate" class="band" hidden><div class="wrap gate">
@@ -202,18 +232,26 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 <main id="app">
 <section class="band" id="overview" style="padding-top:0"><div class="wrap">
   <p class="mono kick">Overview · Lo que hay aquí</p>
-  <h2>Cuatro partes,<span class="it">una sola historia.</span></h2>
+  <h2>Cinco partes,<span class="it">una sola historia.</span></h2>
   <nav class="ovsteps" aria-label="Partes del documento">
     <a href="#calendario"><b>01</b><h3>Calendario</h3><p>Las 33 piezas del 11 al 31 de diciembre: posts, reels y stories, con su etapa del funnel, idea y llamado a la acción.</p></a>
-    <a href="#guion"><b>02</b><h3>Guion R1</h3><p>“El archivo”, el reel de lanzamiento de Beltology Bar: reglas de imagen, guion plano a plano, voz en off y música.</p></a>
-    <a href="#personas"><b>03</b><h3>Buyer personas</h3><p>Para llenar: una ficha de 10 secciones por cada clienta. Quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></a>
-    <a href="#journey"><b>04</b><h3>Customer journey</h3><p>Para llenar: un mapa por clienta, de la primera vez que nos ve a la recompra, con su curva emocional.</p></a>
+    <a href="#guion"><b>02</b><h3>Guion R1</h3><p>“El archivo”, el reel de lanzamiento de Beltology: reglas de imagen, guion plano a plano, voz en off y música.</p></a>
+    <a href="#piezas"><b>03</b><h3>Piezas listas</h3><p>Cada pieza cerrada con su copy: véanla, copien el texto y descarguen los archivos finales para publicar.</p></a>
+    <a href="#personas"><b>04</b><h3>Buyer personas</h3><p>Para llenar: una ficha de 10 secciones por cada clienta. Quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></a>
+    <a href="#journey"><b>05</b><h3>Customer journey</h3><p>Para llenar: un mapa por clienta, de la primera vez que nos ve a la recompra, con su curva emocional.</p></a>
   </nav>
   <p class="mono kick" style="margin-top:44px">Avance de las herramientas</p>
   <div class="ov" id="ov"></div>
 </div></section>
 
 <div id="content"></div>
+
+<section class="band" id="piezas" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="mono kick">03 · Piezas listas</p>
+  <h2>Listas para<span class="it">salir al mundo.</span></h2>
+  <p class="lede">Cada pieza aparece aquí cuando la cerramos: la vista previa, el copy para pegar tal cual en Instagram y los archivos finales para descargar. En el calendario, las piezas con punto lima ya tienen su tarjeta.</p>
+  <div class="pz" id="pz"><p class="pzempty mono">Cargando piezas…</p></div>
+</div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
   <p class="mono kick">Herramientas para llenar · Antes de empezar</p>
@@ -401,10 +439,61 @@ function renderParrilla(d){
     r.classList.add("hl");r.scrollIntoView({block:"center"});});
   if(location.hash.length>1&&!location.hash.startsWith("#k=")){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 }
+
+// piezas: archivos cifrados con la misma clave del link
+const PZB={},MIME_EXT={"video/mp4":"mp4","image/jpeg":"jpg","image/png":"png"};
+async function pzFile(f){
+  if(PZB[f.bin])return PZB[f.bin];
+  const buf=new Uint8Array(await fetch("piezas/"+f.bin).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}));
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(KEY),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:buf.slice(0,16),iterations:210000},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},k,buf.slice(28));
+  return PZB[f.bin]=URL.createObjectURL(new Blob([pt],{type:f.mime}));
+}
+const ST_L={listo:"Lista para publicar",copy:"Copy aprobado · en producción",publicada:"Publicada"};
+function renderPiezas(d){
+  const PZ=d.PZ||[],P=d.P,box=document.getElementById("pz"),DOW=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],LBL={post:"Post",reel:"Reel",story:"Story"};
+  const dayName=x=>DOW[(new Date(2026,11,+x).getDay()+6)%7];
+  if(!PZ.length){box.innerHTML='<p class="pzempty mono">Todavía no hay piezas cerradas.</p>';return}
+  box.innerHTML=PZ.map(p=>{
+    const fs=p.files||[];
+    const media=fs.length?(fs.length>1?`<div class="sl">${fs.map((f,i)=>`<div data-f="${i}"></div>`).join("")}</div><div class="dots">${fs.map((f,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:`<div data-f="0" style="height:100%"></div>`)
+      :`<div class="ph"><b>${p.tipo==="reel"?"Video":"Pieza"} en producción</b><span class="mono">${esc(p.nota||"")}</span></div>`;
+    return `<article class="pzc" id="pz-${esc(p.id)}">
+      <div class="pzm ${esc(p.tipo)}">${media}</div>
+      <div class="pzh"><h3>${esc(p.titulo)}</h3><span class="st ${esc(p.estado)}">${esc(ST_L[p.estado]||p.estado)}</span></div>
+      <div class="mono" style="color:var(--gray)">${esc(p.id)} · ${LBL[p.tipo]||""} · ${dayName(p.dia)} ${esc(p.dia)} dic · <span class="fn ${esc(p.funnel)}">${esc(p.funnel)}</span></div>
+      <p class="cap">${esc(p.caption)}${p.hashtags?`<span class="hs">${esc(p.hashtags)}</span>`:""}</p>
+      ${(p.stories||[]).map(s=>`<div class="pzs"><small>Story ${esc(s.id)}</small>${esc(s.texto)}${s.sticker?`<br><b>${esc(s.sticker)}</b>`:""}</div>`).join("")}
+      <div class="acts"><button class="pri" data-copy="${esc(p.id)}">Copiar copy</button>${fs.length?(fs.length>1?`<button data-dl="${esc(p.id)}" data-i="cur">Descargar esta</button><button data-all="${esc(p.id)}">Descargar todo (${fs.length})</button>`:`<button data-dl="${esc(p.id)}" data-i="0">Descargar</button>`):`<button disabled>Descargar · pronto</button>`}</div>
+    </article>`}).join("");
+  // vistas previas
+  PZ.forEach(p=>(p.files||[]).forEach((f,i)=>{
+    const slot=box.querySelector(`#pz-${CSS.escape(p.id)} [data-f="${i}"]`);if(!slot)return;
+    slot.innerHTML='<div class="ph"><span class="mono">Abriendo…</span></div>';
+    pzFile(f).then(u=>{slot.innerHTML=f.mime.startsWith("video")?`<video src="${u}" controls playsinline preload="metadata"></video>`:`<img src="${u}" alt="${esc(p.titulo+" "+(i+1))}">`}).catch(()=>{slot.innerHTML='<div class="ph"><span class="mono">No se pudo abrir</span></div>'});
+  }));
+  box.querySelectorAll(".sl").forEach(sl=>sl.addEventListener("scroll",()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);sl.parentNode.querySelectorAll(".dots i").forEach((d,j)=>d.classList.toggle("on",j===i))}));
+  const find=id=>PZ.find(p=>p.id===id);
+  const save=async(f)=>{const a=document.createElement("a");a.href=await pzFile(f);a.download=f.nombre||("Amulettos."+(MIME_EXT[f.mime]||"bin"));document.body.appendChild(a);a.click();a.remove()};
+  box.addEventListener("click",async e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.copy){const p=find(b.dataset.copy);const t=p.caption+(p.hashtags?"\n.\n"+p.hashtags:"");
+      try{await navigator.clipboard.writeText(t);b.textContent="Copiado ✓"}catch(_){b.textContent="No se pudo copiar"}setTimeout(()=>b.textContent="Copiar copy",1800)}
+    if(b.dataset.dl){const t=b.textContent;b.textContent="Preparando…";let i=+b.dataset.i;if(b.dataset.i==="cur"){const sl=b.closest(".pzc").querySelector(".sl");i=Math.round(sl.scrollLeft/sl.clientWidth)}try{await save(find(b.dataset.dl).files[i])}finally{b.textContent=t}}
+    if(b.dataset.all){const t=b.textContent;b.textContent="Preparando…";try{for(const f of find(b.dataset.all).files){await save(f);await new Promise(r=>setTimeout(r,400))}}finally{b.textContent=t}}
+  });
+  // punto lima en el calendario
+  const ids=new Set(PZ.flatMap(p=>[p.id,...(p.stories||[]).map(s=>s.id)]));
+  document.querySelectorAll("#cal .tile").forEach(t=>{if(ids.has(t.dataset.id))t.classList.add("has")});
+  const rowsHint=()=>document.querySelectorAll("#list .row").forEach(r=>{const id=r.id.slice(2),p=PZ.find(x=>x.id===id||(x.stories||[]).some(s=>s.id===id));
+    if(p&&!r.querySelector(".pzlink")){const h=r.querySelector("h4");h.insertAdjacentHTML("afterend",`<a class="pzlink mono" href="#pz-${esc(p.id)}" style="color:var(--cob)">Ver pieza lista →</a>`)}});
+  rowsHint();new MutationObserver(rowsHint).observe(document.getElementById("list"),{childList:true});
+}
 async function load(){
   if(!KEY){app.hidden=true;gate.hidden=false;return}
   renderBP();renderCJ();renderOV();
-  openContent().then(renderParrilla).catch(()=>{sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false});
+  openContent().then(d=>{renderParrilla(d);renderPiezas(d)}).catch(()=>{sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false});
   try{
     const r=await fetch("/api/amulettos",{headers:{"X-Key":KEY},cache:"no-store"});
     if(r.status===401){sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false;return}
