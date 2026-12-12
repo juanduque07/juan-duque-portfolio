@@ -478,9 +478,9 @@ function renderPiezas(d){
       <div class="pzm ${esc(p.tipo)}">${media}</div>
       <div class="pzh"><h3>${esc(p.titulo)}</h3><span class="st ${esc(p.estado)}">${esc(p.etiqueta||ST_L[p.estado]||p.estado)}</span></div>
       <div class="mono" style="color:var(--gray)">${esc(p.id)} · ${LBL[p.tipo]||""} · ${dayName(p.dia)} ${esc(p.dia)} dic · <span class="fn ${esc(p.funnel)}">${esc(p.funnel)}</span></div>
-      <p class="cap">${esc(p.caption)}${p.hashtags?`<span class="hs">${esc(p.hashtags)}</span>`:""}</p>
+      ${p.caption?`<p class="cap">${esc(p.caption)}${p.hashtags?`<span class="hs">${esc(p.hashtags)}</span>`:""}</p>`:""}
       ${(p.stories||[]).map(s=>`<div class="pzs"><small>Story ${esc(s.id)}</small>${esc(s.texto)}${s.sticker?`<br><b>${esc(s.sticker)}</b>`:""}</div>`).join("")}
-      <div class="acts"><button class="pri" data-copy="${esc(p.id)}">Copiar copy</button>${fs.length?(fs.length>1?`<button data-dl="${esc(p.id)}" data-i="cur">Descargar esta</button><button data-all="${esc(p.id)}">Descargar todo (${fs.length})</button>`:`<button data-dl="${esc(p.id)}" data-i="0">Descargar</button>`):`<button disabled>Descargar · pronto</button>`}</div>
+      <div class="acts">${p.caption?`<button class="pri" data-copy="${esc(p.id)}">Copiar copy</button>`:""}${fs.length?(fs.length>1?`<button data-dl="${esc(p.id)}" data-i="cur">Descargar esta</button><button data-all="${esc(p.id)}">Descargar todo (${fs.length})</button>`:`<button data-dl="${esc(p.id)}" data-i="0">Descargar</button>`):`<button disabled>Descargar · pronto</button>`}</div>
     </article>`}).join("");
   // vistas previas
   PZ.forEach(p=>(p.files||[]).forEach((f,i)=>{
