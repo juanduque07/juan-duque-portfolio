@@ -198,6 +198,7 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 .pzh h3{margin:0;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:20px;letter-spacing:-.015em;line-height:1}
 .st{font:500 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;border:1px solid var(--ink);white-space:nowrap}
 .st.listo{background:var(--lima);color:var(--black);border-color:var(--lima)}
+.st.revision{border-color:var(--red);color:var(--red)}
 .st.publicada{background:var(--ink);color:var(--bg)}
 .cap{white-space:pre-wrap;font-size:17px;line-height:1.45;margin:0;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .cap .hs{display:block;margin-top:12px;color:var(--cob);font-size:15px}
@@ -450,7 +451,7 @@ async function pzFile(f){
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},k,buf.slice(28));
   return PZB[f.bin]=URL.createObjectURL(new Blob([pt],{type:f.mime}));
 }
-const ST_L={listo:"Lista para publicar",copy:"Copy aprobado · en producción",publicada:"Publicada"};
+const ST_L={revision:"Versión de revisión · V1",listo:"Lista para publicar",copy:"Copy aprobado · en producción",publicada:"Publicada"};
 function renderPiezas(d){
   const PZ=d.PZ||[],P=d.P,box=document.getElementById("pz"),DOW=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],LBL={post:"Post",reel:"Reel",story:"Story"};
   const dayName=x=>DOW[(new Date(2026,11,+x).getDay()+6)%7];
