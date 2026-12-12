@@ -476,7 +476,7 @@ function renderPiezas(d){
       :`<div class="ph"><b>${p.tipo==="reel"?"Video":"Pieza"} en producción</b><span class="mono">${esc(p.nota||"")}</span></div>`;
     return `<article class="pzc" id="pz-${esc(p.id)}">
       <div class="pzm ${esc(p.tipo)}">${media}</div>
-      <div class="pzh"><h3>${esc(p.titulo)}</h3><span class="st ${esc(p.estado)}">${esc(ST_L[p.estado]||p.estado)}</span></div>
+      <div class="pzh"><h3>${esc(p.titulo)}</h3><span class="st ${esc(p.estado)}">${esc(p.etiqueta||ST_L[p.estado]||p.estado)}</span></div>
       <div class="mono" style="color:var(--gray)">${esc(p.id)} · ${LBL[p.tipo]||""} · ${dayName(p.dia)} ${esc(p.dia)} dic · <span class="fn ${esc(p.funnel)}">${esc(p.funnel)}</span></div>
       <p class="cap">${esc(p.caption)}${p.hashtags?`<span class="hs">${esc(p.hashtags)}</span>`:""}</p>
       ${(p.stories||[]).map(s=>`<div class="pzs"><small>Story ${esc(s.id)}</small>${esc(s.texto)}${s.sticker?`<br><b>${esc(s.sticker)}</b>`:""}</div>`).join("")}
