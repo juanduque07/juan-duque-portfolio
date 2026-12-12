@@ -181,6 +181,19 @@ textarea:disabled,select:disabled{opacity:.5}
 @media(max-width:560px){.ovsteps{grid-template-columns:minmax(0,1fr)}}
 .gate{max-width:640px}
 footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
+/* menú fijo */
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;padding:10px max(5vw,16px)}
+header.top .who{white-space:nowrap}
+.menu{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.menu::-webkit-scrollbar{display:none}
+header.top .menu a{margin:0;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+header.top .menu a:hover{border-color:var(--ink)}
+header.top .menu a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header.top .menu a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section[id],[id=content] section{scroll-margin-top:72px}
+.totop{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:50;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media(max-width:700px){header.top .who{display:none}.menu{margin-left:0}}
 /* piezas */
 .pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
 .pzc{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
@@ -209,7 +222,7 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 .acts button.pri{background:var(--ink);color:var(--bg)}
 .acts button:disabled{opacity:.35;cursor:default}
 .acts button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.tile.has::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--bg)}
+.tile.has::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--bg)}
 .tile{position:relative}
 .pzempty{color:var(--gray);margin-top:24px}
 @media(max-width:900px){.howto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr);gap:6px}}
@@ -217,7 +230,8 @@ footer{padding:28px max(5vw,16px) 48px;color:var(--gray)}
 </style>
 </head>
 <body>
-<header class="top mono"><span>Juan Duque · Dirección creativa</span><span>Amulettos · Documento privado<a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#piezas">Piezas</a><a href="#personas">Personas</a><a href="#journey">Journey</a></span></header>
+<header class="top mono" id="top"><span class="who">Juan Duque × Amulettos</span><nav class="menu" aria-label="Secciones"><a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#piezas">Piezas</a><a href="#personas">Personas</a><a href="#journey">Journey</a></nav></header>
+<a href="#top" class="totop mono" id="totop" aria-label="Volver arriba">↑ Arriba</a>
 
 <section class="band"><div class="wrap">
   <p class="mono kick">Juan Duque × Amulettos · Diciembre 2026</p>
@@ -491,6 +505,12 @@ function renderPiezas(d){
     if(p&&!r.querySelector(".pzlink")){const h=r.querySelector("h4");h.insertAdjacentHTML("afterend",`<a class="pzlink mono" href="#pz-${esc(p.id)}" style="color:var(--cob)">Ver pieza lista →</a>`)}});
   rowsHint();new MutationObserver(rowsHint).observe(document.getElementById("list"),{childList:true});
 }
+
+// menú fijo: sección activa y botón arriba
+(()=>{const links=[...document.querySelectorAll(".menu a")],tt=document.getElementById("totop");let raf=0;
+const upd=()=>{raf=0;let cur=null;for(const a of links){const t=document.getElementById(a.getAttribute("href").slice(1));if(t&&t.getBoundingClientRect().top<120)cur=a}
+if(cur&&!cur.classList.contains("on")){const m=cur.parentNode;m.scrollLeft=cur.offsetLeft-m.offsetLeft-m.clientWidth/2+cur.offsetWidth/2}links.forEach(a=>a.classList.toggle("on",a===cur));tt.classList.toggle("show",scrollY>700)};
+addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();})();
 async function load(){
   if(!KEY){app.hidden=true;gate.hidden=false;return}
   renderBP();renderCJ();renderOV();
