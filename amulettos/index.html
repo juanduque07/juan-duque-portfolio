@@ -249,7 +249,7 @@ section[id],[id=content] section{scroll-margin-top:72px}
   <p class="mono kick">Overview · Lo que hay aquí</p>
   <h2>Cinco partes,<span class="it">una sola historia.</span></h2>
   <nav class="ovsteps" aria-label="Partes del documento">
-    <a href="#calendario"><b>01</b><h3>Calendario</h3><p>Las 33 piezas del 11 al 31 de diciembre: posts, reels y stories, con su etapa del funnel, idea y llamado a la acción.</p></a>
+    <a href="#calendario"><b>01</b><h3>Calendario</h3><p>Las 31 piezas del 14 al 31 de diciembre: posts, reels y stories, con su etapa del funnel, idea y llamado a la acción.</p></a>
     <a href="#guion"><b>02</b><h3>Guion R1</h3><p>“El archivo”, el reel de lanzamiento de Beltology: reglas de imagen, guion plano a plano, voz en off y música.</p></a>
     <a href="#piezas"><b>03</b><h3>Piezas listas</h3><p>Cada pieza cerrada con su copy: véanla, copien el texto y descarguen los archivos finales para publicar.</p></a>
     <a href="#personas"><b>04</b><h3>Buyer personas</h3><p>Para llenar: una ficha de 10 secciones por cada clienta. Quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></a>
@@ -435,7 +435,7 @@ function renderParrilla(d){
     h+='<div class="week">';
     for(let dd=start;dd<start+7;dd++){
       if(dd>31){h+='<div class="day off"></div>';continue}
-      const ds=String(dd),items=P.filter(p=>p[0]===ds),off=dd<11,feria=dd>=25&&dd<=30?" feria":"";
+      const ds=String(dd),items=P.filter(p=>p[0]===ds),off=dd<14,feria=dd>=25&&dd<=30?" feria":"";
       h+=`<div class="day${off?" off":""}${feria}"><div class="dn"><b>${dd}</b>${FLAGS[ds]?`<span class="flag">${esc(FLAGS[ds])}</span>`:""}</div>`+
         items.map(p=>`<button class="tile t-${p[2]}" data-id="${esc(p[1])}" aria-label="${esc(p[1]+" "+p[4])}"><small><span>${esc(p[1])}</span><span>${esc(p[3])}</span></small>${esc(p[4])}</button>`).join("")+`</div>`;
     }
