@@ -213,6 +213,8 @@ section[id],[id=content] section{scroll-margin-top:72px}
 .st.listo{background:var(--lima);color:var(--black);border-color:var(--lima)}
 .st.revision{border-color:var(--red);color:var(--red)}
 .st.publicada{background:var(--ink);color:var(--bg)}
+.st.porcrear{border-style:dashed;color:var(--gray)}
+.pzc.porcrear .pzm{border:1.5px dashed var(--line);background:transparent}
 .cap{white-space:pre-wrap;font-size:17px;line-height:1.45;margin:0;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .cap .hs{display:block;margin-top:12px;color:var(--cob);font-size:15px}
 .pzs{border-left:3px solid var(--lima);padding:4px 0 4px 14px;color:var(--ink)}
@@ -465,7 +467,7 @@ async function pzFile(f){
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},k,buf.slice(28));
   return PZB[f.bin]=URL.createObjectURL(new Blob([pt],{type:f.mime}));
 }
-const ST_L={revision:"Versión de revisión · V1",listo:"Lista para publicar",copy:"Copy aprobado · en producción",publicada:"Publicada"};
+const ST_L={revision:"Versión de revisión · V1",listo:"Lista para publicar",copy:"Copy aprobado · en producción",publicada:"Publicada",porcrear:"Pieza por crear"};
 function renderPiezas(d){
   const PZ=d.PZ||[],P=d.P,box=document.getElementById("pz"),DOW=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],LBL={post:"Post",reel:"Reel",story:"Story"};
   const dayName=x=>DOW[(new Date(2026,11,+x).getDay()+6)%7];
@@ -473,8 +475,8 @@ function renderPiezas(d){
   box.innerHTML=PZ.map(p=>{
     const fs=p.files||[];
     const media=fs.length?(fs.length>1?`<div class="sl">${fs.map((f,i)=>`<div data-f="${i}"></div>`).join("")}</div><div class="dots">${fs.map((f,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:`<div data-f="0" style="height:100%"></div>`)
-      :`<div class="ph"><b>${p.tipo==="reel"?"Video":"Pieza"} en producción</b><span class="mono">${esc(p.nota||"")}</span></div>`;
-    return `<article class="pzc" id="pz-${esc(p.id)}">
+      :`<div class="ph"><b>${p.estado==="porcrear"?"Pieza por crear":(p.tipo==="reel"?"Video":"Pieza")+" en producción"}</b><span class="mono">${esc(p.nota||"")}</span></div>`;
+    return `<article class="pzc ${esc(p.estado)}" id="pz-${esc(p.id)}">
       <div class="pzm ${esc(p.tipo)}">${media}</div>
       <div class="pzh"><h3>${esc(p.titulo)}</h3><span class="st ${esc(p.estado)}">${esc(p.etiqueta||ST_L[p.estado]||p.estado)}</span></div>
       <div class="mono" style="color:var(--gray)">${esc(p.id)} · ${LBL[p.tipo]||""} · ${dayName(p.dia)} ${esc(p.dia)} dic · <span class="fn ${esc(p.funnel)}">${esc(p.funnel)}</span></div>
@@ -499,10 +501,10 @@ function renderPiezas(d){
     if(b.dataset.all){const t=b.textContent;b.textContent="Preparando…";try{for(const f of find(b.dataset.all).files){await save(f);await new Promise(r=>setTimeout(r,400))}}finally{b.textContent=t}}
   });
   // punto lima en el calendario
-  const ids=new Set(PZ.flatMap(p=>[p.id,...(p.stories||[]).map(s=>s.id)]));
+  const ids=new Set(PZ.filter(p=>p.estado!=="porcrear").flatMap(p=>[p.id,...(p.stories||[]).map(s=>s.id)]));
   document.querySelectorAll("#cal .tile").forEach(t=>{if(ids.has(t.dataset.id))t.classList.add("has")});
   const rowsHint=()=>document.querySelectorAll("#list .row").forEach(r=>{const id=r.id.slice(2),p=PZ.find(x=>x.id===id||(x.stories||[]).some(s=>s.id===id));
-    if(p&&!r.querySelector(".pzlink")){const h=r.querySelector("h4");h.insertAdjacentHTML("afterend",`<a class="pzlink mono" href="#pz-${esc(p.id)}" style="color:var(--cob)">Ver pieza lista →</a>`)}});
+    if(p&&!r.querySelector(".pzlink")){const h=r.querySelector("h4");h.insertAdjacentHTML("afterend",`<a class="pzlink mono" href="#pz-${esc(p.id)}" style="color:var(--cob)">${p.estado==="porcrear"?"Ver copy propuesto →":"Ver pieza lista →"}</a>`)}});
   rowsHint();new MutationObserver(rowsHint).observe(document.getElementById("list"),{childList:true});
 }
 
