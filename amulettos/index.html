@@ -186,7 +186,7 @@ header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--b
 header.top .who{white-space:nowrap}
 .menu{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 .menu::-webkit-scrollbar{display:none}
-header.top .menu a{margin:0;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+header.top .menu a{flex:none;margin:0;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
 header.top .menu a:hover{border-color:var(--ink)}
 header.top .menu a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 header.top .menu a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -229,10 +229,78 @@ section[id],[id=content] section{scroll-margin-top:72px}
 .pzempty{color:var(--gray);margin-top:24px}
 @media(max-width:900px){.howto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fld{grid-template-columns:minmax(0,1fr);gap:6px}}
 @media(max-width:560px){.howto{grid-template-columns:minmax(0,1fr)}}
+/* grid tipo Instagram */
+.ig{max-width:620px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px 0 0;overflow:hidden}
+.igh{display:flex;align-items:center;gap:14px;padding:0 18px 16px}
+.igh b{display:block;font-weight:700;font-size:17px}
+.igh .mono{color:var(--gray)}
+.iga{width:64px;height:64px;border-radius:50%;background:var(--black);color:var(--lima);display:flex;align-items:center;justify-content:center;font:italic 400 38px "Instrument Serif",serif;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--cob);flex:none}
+.igg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.igt{all:unset;position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.igt:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.igt img,.igt video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.igt .ico{position:absolute;top:8px;right:8px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.igt .lab{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;color:#fff;font:500 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(transparent,rgba(12,12,20,.7));opacity:0;transition:opacity .15s}
+.igt:hover .lab,.igt:focus-visible .lab{opacity:1}
+.igt.porcrear{background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--cob) 7%,transparent) 10px 20px);outline:1px dashed var(--line);outline-offset:-1px}
+.igt.porcrear .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:10px;color:var(--gray)}
+.igt.porcrear .ph b{font:italic 400 clamp(15px,2.6vw,21px)/1.05 "Instrument Serif",serif;color:var(--ink)}
+.igt.porcrear .ph span{font:500 10px "DM Mono",monospace;text-transform:uppercase}
+.igt.dim{opacity:.18}
+.cnum{position:absolute;left:7px;top:7px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font:500 11px/22px "DM Mono",monospace;text-align:center}
+.igpast{text-align:center;color:var(--gray);padding:14px;margin:0;border-top:2px solid var(--card);background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 0 33.2%,transparent 33.2% 33.4%)}
+/* comentarios */
+.tile .cb{position:absolute;top:-7px;left:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:500 10px/18px "DM Mono",monospace;text-align:center}
+.clist{margin-top:20px;border-top:3px solid var(--ink)}
+.cgrp{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.cgrp h4{margin:0 0 8px;font-weight:900;font-stretch:112%;font-size:19px;text-transform:uppercase;letter-spacing:-.015em;line-height:1}
+.cgrp .acts{margin-top:6px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.cc+.cc{margin-top:10px}
+.cc.done{opacity:.6}
+.cc .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--gray)}
+.cc .meta b{color:var(--ink)}
+.cc p{margin:0;white-space:pre-wrap}
+.cimgs{display:flex;gap:8px;flex-wrap:wrap}
+.cimgs button{all:unset;cursor:zoom-in;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--line)}
+.cimgs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.cc .acts button{min-height:36px;padding:0 14px;font-size:11px}
+.rs{font:500 11px "DM Mono",monospace;text-transform:uppercase;color:var(--cob)}
+.cdlg{width:min(680px,100vw - 24px);max-height:min(92vh,900px);border:0;border-radius:28px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(12,12,20,.35)}
+.cdlg[open]{display:flex;flex-direction:column}
+.cdlg::backdrop,.lbx::backdrop{background:rgba(12,12,20,.6);backdrop-filter:blur(3px)}
+.cdh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.cdh h3{margin:4px 0 0;font-weight:900;font-stretch:112%;text-transform:uppercase;font-size:22px;letter-spacing:-.015em;line-height:1}
+.cx{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;flex:none;background:var(--bg);color:var(--ink)}
+.cx:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cthread{overflow-y:auto;padding:16px 22px;flex:1 1 auto;min-height:60px}
+.cthread .none{color:var(--gray);margin:0}
+.cform{display:grid;gap:6px;padding:14px 22px 18px;border-top:1px solid var(--line);background:var(--card)}
+.cform label.mono{color:var(--gray);margin-top:4px}
+.cform input{width:100%;font:15px/1.4 "Archivo",system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.cform input:focus-visible{outline:3px solid var(--cob);outline-offset:1px}
+.cform textarea{background:var(--bg)}
+.cform.drag textarea{outline:3px dashed var(--cob)}
+.cprev{display:flex;gap:8px;flex-wrap:wrap}
+.cprev div{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden}
+.cprev img{width:100%;height:100%;object-fit:cover}
+.cprev button{all:unset;cursor:pointer;position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:var(--black);color:#fff;text-align:center;line-height:21px;font-size:15px}
+.cfa{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cfile{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
+.cfile:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.cs{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.cs:disabled{opacity:.4;cursor:default}
+.cmsg{margin:0;min-height:1em;color:var(--gray)}
+.cmsg.err{color:var(--red)}
+.lbx{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+.lbx img{display:block;max-width:96vw;max-height:92vh;border-radius:12px}
+.lbx .cx{position:absolute;top:-14px;right:-14px}
+@media(max-width:700px){.cgrp{grid-template-columns:minmax(0,1fr)}.igh{padding-inline:12px}.ig{border-radius:20px}}
 </style>
 </head>
 <body>
-<header class="top mono" id="top"><span class="who">Juan Duque × Amulettos</span><nav class="menu" aria-label="Secciones"><a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#piezas">Piezas</a><a href="#personas">Personas</a><a href="#journey">Journey</a></nav></header>
+<header class="top mono" id="top"><span class="who">Juan Duque × Amulettos</span><nav class="menu" aria-label="Secciones"><a href="#overview">Overview</a><a href="#calendario">Calendario</a><a href="#guion">Guion</a><a href="#piezas">Piezas</a><a href="#grid">Grid</a><a href="#comentarios">Comentarios</a><a href="#personas">Personas</a><a href="#journey">Journey</a></nav></header>
 <a href="#top" class="totop mono" id="totop" aria-label="Volver arriba">↑ Arriba</a>
 
 <section class="band"><div class="wrap">
@@ -253,7 +321,7 @@ section[id],[id=content] section{scroll-margin-top:72px}
   <nav class="ovsteps" aria-label="Partes del documento">
     <a href="#calendario"><b>01</b><h3>Calendario</h3><p>Las 31 piezas del 14 al 31 de diciembre: posts, reels y stories, con su etapa del funnel, idea y llamado a la acción.</p></a>
     <a href="#guion"><b>02</b><h3>Guion R1</h3><p>“El archivo”, el reel de lanzamiento de Beltology: reglas de imagen, guion plano a plano, voz en off y música.</p></a>
-    <a href="#piezas"><b>03</b><h3>Piezas listas</h3><p>Cada pieza cerrada con su copy: véanla, copien el texto y descarguen los archivos finales para publicar.</p></a>
+    <a href="#piezas"><b>03</b><h3>Piezas listas</h3><p>Cada pieza cerrada con su copy: véanla, copien el texto, descarguen los archivos finales y déjennos comentarios con referencias.</p></a>
     <a href="#personas"><b>04</b><h3>Buyer personas</h3><p>Para llenar: una ficha de 10 secciones por cada clienta. Quién es, cómo compra, qué la frena y cómo conecta con Amulettos.</p></a>
     <a href="#journey"><b>05</b><h3>Customer journey</h3><p>Para llenar: un mapa por clienta, de la primera vez que nos ve a la recompra, con su curva emocional.</p></a>
   </nav>
@@ -269,6 +337,44 @@ section[id],[id=content] section{scroll-margin-top:72px}
   <p class="lede">Cada pieza aparece aquí cuando la cerramos: la vista previa, el copy para pegar tal cual en Instagram y los archivos finales para descargar. En el calendario, las piezas con punto lima ya tienen su tarjeta.</p>
   <div class="pz" id="pz"><p class="pzempty mono">Cargando piezas…</p></div>
 </div></section>
+
+<section class="band" id="grid" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="mono kick">Vista grid · Así se ve el feed</p>
+  <h2>Toda la parrilla,<span class="it">de un vistazo.</span></h2>
+  <p class="lede">El feed de Instagram como va a quedar al 31 de diciembre: lo más nuevo arriba a la izquierda, solo posts y reels (las stories no viven en el grid). Las piezas por crear aparecen como espacio reservado. Toquen cualquier cuadro para ver la pieza y comentarla.</p>
+  <div class="filters" id="gfilt" role="group" aria-label="Qué mostrar en el grid"><button data-g="all" aria-pressed="true">Todo el plan</button><button data-g="ready" aria-pressed="false">Solo piezas listas</button></div>
+  <div class="ig">
+    <div class="igh"><span class="iga" aria-hidden="true">A</span><div><b>amulettos</b><span class="mono" id="igcount"></span></div></div>
+    <div class="igg" id="igg"><p class="pzempty mono">Cargando grid…</p></div>
+    <p class="igpast mono">Debajo sigue el feed actual de la marca</p>
+  </div>
+</div></section>
+
+<section class="band" id="comentarios" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="mono kick">Comentarios · Ajustes y referencias</p>
+  <h2>Lo que hay<span class="it">que ajustar.</span></h2>
+  <p class="lede">Todos los comentarios sobre las piezas, en un solo lugar. Para comentar una pieza usen el botón “Comentar” en su tarjeta o en el grid; pueden adjuntar hasta 4 imágenes de referencia (también se pueden pegar o arrastrar). Cuando ajustemos algo, lo marcamos como resuelto.</p>
+  <div class="filters" id="cfilt" role="group" aria-label="Filtrar comentarios"><button data-c="open" aria-pressed="true">Abiertos</button><button data-c="done" aria-pressed="false">Resueltos</button><button data-c="all" aria-pressed="false">Todos</button></div>
+  <div id="clist" class="clist"><p class="pzempty mono">Cargando comentarios…</p></div>
+</div></section>
+
+<dialog id="cdlg" class="cdlg" aria-labelledby="cdlgt">
+  <div class="cdh"><div><span class="mono" id="cdlgk"></span><h3 id="cdlgt"></h3></div><button class="cx" id="cdlgx" aria-label="Cerrar">×</button></div>
+  <div class="cthread" id="cthread"></div>
+  <form class="cform" id="cform">
+    <label class="mono" for="cname">Tu nombre</label>
+    <input id="cname" maxlength="60" autocomplete="name" placeholder="Ej.: Natalia · Amulettos" required>
+    <label class="mono" for="ctext">Comentario</label>
+    <textarea id="ctext" rows="4" maxlength="4000" placeholder="Qué ajustarían y por qué. Pueden pegar o arrastrar imágenes aquí."></textarea>
+    <div class="cprev" id="cprev"></div>
+    <div class="cfa">
+      <label class="cfile mono"><input type="file" id="cfile" accept="image/*" multiple hidden>+ Imágenes de referencia</label>
+      <button type="submit" class="cs mono" id="csend">Enviar comentario</button>
+    </div>
+    <p class="cmsg mono" id="cmsg" role="status"></p>
+  </form>
+</dialog>
+<dialog id="lbx" class="lbx" aria-label="Imagen de referencia"><button class="cx" aria-label="Cerrar">×</button><img alt="Imagen de referencia"></dialog>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
   <p class="mono kick">Herramientas para llenar · Antes de empezar</p>
@@ -459,13 +565,15 @@ function renderParrilla(d){
 
 // piezas: archivos cifrados con la misma clave del link
 const PZB={},MIME_EXT={"video/mp4":"mp4","image/jpeg":"jpg","image/png":"png"};
-async function pzFile(f){
-  if(PZB[f.bin])return PZB[f.bin];
+function pzFile(f){
+  return PZB[f.bin]||(PZB[f.bin]=pzOpen(f).catch(e=>{delete PZB[f.bin];throw e}));
+}
+async function pzOpen(f){
   const buf=new Uint8Array(await fetch("piezas/"+f.bin).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}));
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(KEY),"PBKDF2",false,["deriveKey"]);
   const k=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:buf.slice(0,16),iterations:210000},base,{name:"AES-GCM",length:256},false,["decrypt"]);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},k,buf.slice(28));
-  return PZB[f.bin]=URL.createObjectURL(new Blob([pt],{type:f.mime}));
+  return URL.createObjectURL(new Blob([pt],{type:f.mime}));
 }
 const ST_L={revision:"Versión de revisión · V1",listo:"Lista para publicar",copy:"Copy aprobado · en producción",publicada:"Publicada",porcrear:"Pieza por crear"};
 function renderPiezas(d){
@@ -482,7 +590,7 @@ function renderPiezas(d){
       <div class="mono" style="color:var(--gray)">${esc(p.id)} · ${LBL[p.tipo]||""} · ${dayName(p.dia)} ${esc(p.dia)} dic · <span class="fn ${esc(p.funnel)}">${esc(p.funnel)}</span></div>
       ${p.caption?`<p class="cap">${esc(p.caption)}${p.hashtags?`<span class="hs">${esc(p.hashtags)}</span>`:""}</p>`:""}
       ${(p.stories||[]).map(s=>`<div class="pzs"><small>Story ${esc(s.id)}</small>${esc(s.texto)}${s.sticker?`<br><b>${esc(s.sticker)}</b>`:""}</div>`).join("")}
-      <div class="acts">${p.caption?`<button class="pri" data-copy="${esc(p.id)}">Copiar copy</button>`:""}${fs.length?(fs.length>1?`<button data-dl="${esc(p.id)}" data-i="cur">Descargar esta</button><button data-all="${esc(p.id)}">Descargar todo (${fs.length})</button>`:`<button data-dl="${esc(p.id)}" data-i="0">Descargar</button>`):`<button disabled>Descargar · pronto</button>`}</div>
+      <div class="acts">${p.caption?`<button class="pri" data-copy="${esc(p.id)}">Copiar copy</button>`:""}<button data-cm="${esc(p.id)}">Comentar</button>${fs.length?(fs.length>1?`<button data-dl="${esc(p.id)}" data-i="cur">Descargar esta</button><button data-all="${esc(p.id)}">Descargar todo (${fs.length})</button>`:`<button data-dl="${esc(p.id)}" data-i="0">Descargar</button>`):`<button disabled>Descargar · pronto</button>`}</div>
     </article>`}).join("");
   // vistas previas
   PZ.forEach(p=>(p.files||[]).forEach((f,i)=>{
@@ -495,6 +603,7 @@ function renderPiezas(d){
   const save=async(f)=>{const a=document.createElement("a");a.href=await pzFile(f);a.download=f.nombre||("Amulettos."+(MIME_EXT[f.mime]||"bin"));document.body.appendChild(a);a.click();a.remove()};
   box.addEventListener("click",async e=>{
     const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.cm){openThread(b.dataset.cm);return}
     if(b.dataset.copy){const p=find(b.dataset.copy);const t=p.caption+(p.hashtags?"\n.\n"+p.hashtags:"");
       try{await navigator.clipboard.writeText(t);b.textContent="Copiado ✓"}catch(_){b.textContent="No se pudo copiar"}setTimeout(()=>b.textContent="Copiar copy",1800)}
     if(b.dataset.dl){const t=b.textContent;b.textContent="Preparando…";let i=+b.dataset.i;if(b.dataset.i==="cur"){const sl=b.closest(".pzc").querySelector(".sl");i=Math.round(sl.scrollLeft/sl.clientWidth)}try{await save(find(b.dataset.dl).files[i])}finally{b.textContent=t}}
@@ -504,9 +613,145 @@ function renderPiezas(d){
   const ids=new Set(PZ.filter(p=>p.estado!=="porcrear").flatMap(p=>[p.id,...(p.stories||[]).map(s=>s.id)]));
   document.querySelectorAll("#cal .tile").forEach(t=>{if(ids.has(t.dataset.id))t.classList.add("has")});
   const rowsHint=()=>document.querySelectorAll("#list .row").forEach(r=>{const id=r.id.slice(2),p=PZ.find(x=>x.id===id||(x.stories||[]).some(s=>s.id===id));
+    if(!r.querySelector(".cmlink")){r.querySelector("h4").insertAdjacentHTML("beforebegin",`<button class="cmlink mono" data-cm="${esc(id)}" style="all:unset;cursor:pointer;float:right;color:var(--red);margin-left:10px"></button>`)}
     if(p&&!r.querySelector(".pzlink")){const h=r.querySelector("h4");h.insertAdjacentHTML("afterend",`<a class="pzlink mono" href="#pz-${esc(p.id)}" style="color:var(--cob)">${p.estado==="porcrear"?"Ver copy propuesto →":"Ver pieza lista →"}</a>`)}});
-  rowsHint();new MutationObserver(rowsHint).observe(document.getElementById("list"),{childList:true});
+  rowsHint();new MutationObserver(()=>{rowsHint();paintCounts()}).observe(document.getElementById("list"),{childList:true});
+  document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest("[data-cm]");if(b)openThread(b.dataset.cm)});
 }
+
+
+// grid tipo Instagram: solo posts y reels, lo más nuevo arriba a la izquierda
+const ICO={reel:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 5.5v7l6-3.5z"/></svg>',
+  car:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h13a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM3 7h1.5v12.5H17V21H4a1 1 0 0 1-1-1z"/></svg>'};
+let GSEL="all",DATA=null;
+function renderGrid(d){
+  const PZ=d.PZ||[],DOW=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],dayName=x=>DOW[(new Date(2026,11,+x).getDay()+6)%7];
+  const feed=d.P.map((p,i)=>({p,i})).filter(x=>x.p[2]!=="story").sort((a,b)=>(+b.p[0]-+a.p[0])||(b.i-a.i));
+  const box=document.getElementById("igg");
+  const ready=feed.filter(x=>{const z=PZ.find(q=>q.id===x.p[1]);return z&&z.estado!=="porcrear"}).length;
+  document.getElementById("igcount").textContent=`${feed.length} publicaciones en diciembre · ${ready} listas`;
+  box.innerHTML=feed.map(({p})=>{const z=PZ.find(q=>q.id===p[1])||{},fs=z.files||[],por=!fs.length,tit=z.titulo||p[4];
+    const ico=p[2]==="reel"?ICO.reel:(fs.length>1?ICO.car:"");
+    return `<button class="igt${por?" porcrear":""}" data-id="${esc(p[1])}" data-ready="${por?0:1}" aria-label="${esc(p[1]+" · "+tit+" · "+dayName(p[0])+" "+p[0])}">`+
+      (por?`<div class="ph"><span>${esc(p[1])} · ${dayName(p[0])} ${esc(p[0])}</span><b>${esc(tit)}</b><span>Por crear</span></div>`:`<div class="th" style="height:100%"></div>${ico}<span class="lab">${esc(p[1])} · ${dayName(p[0])} ${esc(p[0])} dic</span>`)+`</button>`}).join("");
+  feed.forEach(({p})=>{const z=PZ.find(q=>q.id===p[1]);const f=z&&(z.files||[])[0];if(!f)return;
+    const slot=box.querySelector(`[data-id="${CSS.escape(p[1])}"] .th`);
+    pzFile(f).then(u=>{slot.innerHTML=f.mime.startsWith("video")?`<video src="${u}#t=0.5" muted playsinline preload="metadata" tabindex="-1"></video>`:`<img src="${u}" alt="">`}).catch(()=>{});
+  });
+  paintCounts();
+}
+document.getElementById("gfilt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GSEL=b.dataset.g;
+  b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("#igg .igt").forEach(t=>t.classList.toggle("dim",GSEL==="ready"&&t.dataset.ready==="0"))});
+document.getElementById("igg").addEventListener("click",e=>{const t=e.target.closest(".igt");if(!t)return;
+  const c=document.getElementById("pz-"+t.dataset.id);
+  if(c){document.querySelectorAll(".pzc.hl").forEach(x=>x.classList.remove("hl"));c.classList.add("hl");c.scrollIntoView({behavior:"smooth",block:"start"})}
+  else openThread(t.dataset.id)});
+
+// comentarios con imágenes de referencia
+const CAPI="/api/amulettos-comentarios",NK="amulettos-nombre";
+let CM=[],CSEL="open",CPOST=null,CIMGS=[];
+const cdlg=document.getElementById("cdlg"),cthread=document.getElementById("cthread"),cform=document.getElementById("cform");
+const cname=document.getElementById("cname"),ctext=document.getElementById("ctext"),cprev=document.getElementById("cprev"),cmsg=document.getElementById("cmsg"),csend=document.getElementById("csend");
+try{cname.value=localStorage.getItem(NK)||""}catch(e){}
+const titleOf=id=>{const d=DATA||{};const z=(d.PZ||[]).find(q=>q.id===id);const p=(d.P||[]).find(q=>q[1]===id);return (z&&z.titulo)||(p&&p[4])||id};
+const fdate=iso=>new Date(iso).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const IMGU={};
+function imgUrl(id){return IMGU[id]||(IMGU[id]=fetch(CAPI+"?img="+encodeURIComponent(id),{headers:{"X-Key":KEY}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{delete IMGU[id];throw e}))}
+function fillImgs(root){root.querySelectorAll("img[data-img]:not([src])").forEach(im=>imgUrl(im.dataset.img).then(u=>im.src=u).catch(()=>{}))}
+const me=()=>cname.value.trim().toLowerCase();
+function cCard(c,showPost){
+  return `<div class="cc${c.resolved?" done":""}" data-cid="${esc(c.id)}"><div class="meta mono"><span><b>${esc(c.author)}</b> · ${esc(fdate(c.at))}</span>${showPost?`<span>${esc(c.post)}</span>`:""}</div>`+
+    (c.text?`<p>${esc(c.text)}</p>`:"")+
+    (c.images&&c.images.length?`<div class="cimgs">${c.images.map(i=>`<button data-zoom="${esc(i)}" aria-label="Ver imagen de referencia"><img data-img="${esc(i)}" alt=""></button>`).join("")}</div>`:"")+
+    (c.resolved?`<span class="rs">Resuelto${c.resolvedBy?" por "+esc(c.resolvedBy):""}</span>`:"")+
+    `<div class="acts"><button data-res="${esc(c.id)}">${c.resolved?"Reabrir":"Marcar resuelto"}</button>${me()&&me()===c.author.toLowerCase()?`<button data-del="${esc(c.id)}">Borrar</button>`:""}</div></div>`;
+}
+async function loadComments(){
+  try{const r=await fetch(CAPI,{headers:{"X-Key":KEY},cache:"no-store"});if(!r.ok)throw new Error(r.status);CM=(await r.json()).comments||[]}
+  catch(e){document.getElementById("clist").innerHTML='<p class="pzempty mono">No se pudieron cargar los comentarios. Recarguen en un momento.</p>';return}
+  renderComments();paintCounts();if(cdlg.open)renderThread();
+}
+function renderComments(){
+  const el=document.getElementById("clist");
+  const sel=CM.filter(c=>CSEL==="all"||(CSEL==="open"?!c.resolved:c.resolved));
+  const open=CM.filter(c=>!c.resolved).length;
+  document.querySelector('#cfilt [data-c="open"]').textContent=`Abiertos (${open})`;
+  if(!sel.length){el.innerHTML=`<p class="pzempty mono">${CSEL==="open"?"No hay comentarios abiertos.":"Nada por aquí todavía."}</p>`;return}
+  const ord=(DATA&&DATA.P||[]).map(p=>p[1]),posts=[...new Set(sel.map(c=>c.post))].sort((a,b)=>{const x=ord.indexOf(a),y=ord.indexOf(b);return (x<0?999:x)-(y<0?999:y)});
+  el.innerHTML=posts.map(id=>`<div class="cgrp"><div><span class="mono" style="color:var(--gray)">${esc(id)}</span><h4>${esc(titleOf(id))}</h4><div class="acts"><button data-cm="${esc(id)}">Abrir hilo</button>${document.getElementById("pz-"+id)?`<button data-goto="${esc(id)}">Ver pieza</button>`:""}</div></div><div>${sel.filter(c=>c.post===id).slice().reverse().map(c=>cCard(c,false)).join("")}</div></div>`).join("");
+  fillImgs(el);
+}
+function paintCounts(){
+  const n={};CM.forEach(c=>{if(!c.resolved)n[c.post]=(n[c.post]||0)+1});
+  document.querySelectorAll("#cal .tile").forEach(t=>{let b=t.querySelector(".cb");const k=n[t.dataset.id];if(k){if(!b){b=document.createElement("span");b.className="cb";t.appendChild(b)}b.textContent=k}else if(b)b.remove()});
+  document.querySelectorAll("#igg .igt").forEach(t=>{let b=t.querySelector(".cnum");const k=n[t.dataset.id];if(k){if(!b){b=document.createElement("span");b.className="cnum";t.appendChild(b)}b.textContent=k;b.setAttribute("aria-label",k+" comentarios abiertos")}else if(b)b.remove()});
+  document.querySelectorAll("#pz [data-cm]").forEach(b=>{const k=CM.filter(c=>c.post===b.dataset.cm).length;b.textContent=k?`Comentarios (${k})`:"Comentar"});
+  document.querySelectorAll("#list .cmlink").forEach(b=>{const k=CM.filter(c=>c.post===b.dataset.cm).length;b.textContent=k?`Comentarios (${k})`:"+ Comentar"});
+}
+function renderThread(){
+  const list=CM.filter(c=>c.post===CPOST);
+  cthread.innerHTML=list.length?list.map(c=>cCard(c,false)).join(""):'<p class="none">Todavía no hay comentarios sobre esta pieza. Escriban el primero abajo.</p>';
+  fillImgs(cthread);
+}
+function openThread(id){
+  CPOST=id;document.getElementById("cdlgk").textContent=id+" · Comentarios";document.getElementById("cdlgt").textContent=titleOf(id);
+  cmsg.textContent="";cmsg.className="cmsg mono";renderThread();cdlg.showModal();(cname.value?ctext:cname).focus();
+}
+document.getElementById("cdlgx").addEventListener("click",()=>cdlg.close());
+cdlg.addEventListener("click",e=>{if(e.target===cdlg)cdlg.close()});
+document.getElementById("cfilt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;CSEL=b.dataset.c;
+  b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderComments()});
+const lbx=document.getElementById("lbx");
+lbx.addEventListener("click",()=>lbx.close());
+async function onAct(e){
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.cm){openThread(b.dataset.cm);return}
+  if(b.dataset.goto){const c=document.getElementById("pz-"+b.dataset.goto);c.classList.add("hl");c.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.zoom){lbx.querySelector("img").src=await imgUrl(b.dataset.zoom);lbx.showModal();return}
+  if(b.dataset.res){const c=CM.find(x=>x.id===b.dataset.res);b.disabled=true;
+    try{const r=await fetch(CAPI,{method:"PATCH",headers:{"Content-Type":"application/json","X-Key":KEY},body:JSON.stringify({id:c.id,resolved:!c.resolved,by:cname.value.trim()})});if(!r.ok)throw 0;Object.assign(c,(await r.json()).comment)}
+    catch(_){b.disabled=false;b.textContent="No se pudo, reintenten";return}
+    renderComments();paintCounts();if(cdlg.open)renderThread();return}
+  if(b.dataset.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="¿Seguro? Toquen otra vez";return}b.disabled=true;
+    try{const r=await fetch(CAPI+"?id="+encodeURIComponent(b.dataset.del),{method:"DELETE",headers:{"X-Key":KEY}});if(!r.ok)throw 0;CM=CM.filter(x=>x.id!==b.dataset.del)}
+    catch(_){b.disabled=false;b.textContent="No se pudo borrar";return}
+    renderComments();paintCounts();if(cdlg.open)renderThread()}
+}
+document.getElementById("clist").addEventListener("click",onAct);
+cthread.addEventListener("click",onAct);
+
+// imágenes: se reducen en el navegador a 1600 px en JPEG antes de subir
+function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight,m=1600;URL.revokeObjectURL(u);
+    for(let q=.86;;q-=.12){const s=Math.min(1,m/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      const d=c.toDataURL("image/jpeg",Math.max(q,.5));if(d.length*.75<900000||m<700)return ok(d);if(q<.6){m=Math.round(m*.75);q=.98}}};
+  im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error("img"))};im.src=u})}
+function drawPrev(){cprev.innerHTML=CIMGS.map((d,i)=>`<div><img src="${d}" alt="Referencia ${i+1}"><button type="button" data-rm="${i}" aria-label="Quitar imagen ${i+1}">×</button></div>`).join("")}
+cprev.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){CIMGS.splice(+b.dataset.rm,1);drawPrev()}});
+async function addFiles(files){
+  const imgs=[...files].filter(f=>f.type.startsWith("image/"));if(!imgs.length)return;
+  for(const f of imgs){if(CIMGS.length>=4){cmsg.textContent="Máximo 4 imágenes por comentario.";break}
+    try{CIMGS.push(await shrink(f));drawPrev()}catch(_){cmsg.textContent="Una imagen no se pudo leer (prueben con JPG o PNG)."}}
+}
+document.getElementById("cfile").addEventListener("change",e=>{addFiles(e.target.files);e.target.value=""});
+ctext.addEventListener("paste",e=>{const fs=[...(e.clipboardData||{}).files||[]];if(fs.length){e.preventDefault();addFiles(fs)}});
+["dragenter","dragover"].forEach(t=>cform.addEventListener(t,e=>{e.preventDefault();cform.classList.add("drag")}));
+["dragleave","drop"].forEach(t=>cform.addEventListener(t,e=>{e.preventDefault();cform.classList.remove("drag")}));
+cform.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+cform.addEventListener("submit",async e=>{e.preventDefault();
+  const author=cname.value.trim(),text=ctext.value.trim();
+  if(!author){cname.focus();return}
+  if(!text&&!CIMGS.length){cmsg.textContent="Escriban un comentario o adjunten una imagen.";ctext.focus();return}
+  try{localStorage.setItem(NK,author)}catch(_){}
+  csend.disabled=true;cmsg.className="cmsg mono";cmsg.textContent="Enviando…";
+  try{const r=await fetch(CAPI,{method:"POST",headers:{"Content-Type":"application/json","X-Key":KEY},body:JSON.stringify({post:CPOST,author,text,images:CIMGS})});
+    if(!r.ok)throw new Error(r.status);CM.push((await r.json()).comment);
+    ctext.value="";CIMGS=[];drawPrev();cmsg.textContent="Comentario enviado ✓";renderThread();renderComments();paintCounts();cthread.scrollTop=cthread.scrollHeight}
+  catch(err){cmsg.className="cmsg mono err";cmsg.textContent=String(err.message)==="413"?"Las imágenes pesan mucho: quiten alguna y reintenten.":"No se pudo enviar. Revisen la conexión y reintenten."}
+  finally{csend.disabled=false}
+});
 
 // menú fijo: sección activa y botón arriba
 (()=>{const links=[...document.querySelectorAll(".menu a")],tt=document.getElementById("totop");let raf=0;
@@ -516,7 +761,9 @@ addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:
 async function load(){
   if(!KEY){app.hidden=true;gate.hidden=false;return}
   renderBP();renderCJ();renderOV();
-  openContent().then(d=>{renderParrilla(d);renderPiezas(d)}).catch(()=>{sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false});
+  openContent().then(d=>{renderParrilla(d);renderPiezas(d);renderGrid(d);DATA=d;renderComments();paintCounts()}).catch(()=>{sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false});
+  loadComments();
+  setInterval(()=>{if(!document.hidden&&!cdlg.open)loadComments()},60000);
   try{
     const r=await fetch("/api/amulettos",{headers:{"X-Key":KEY},cache:"no-store"});
     if(r.status===401){sessionStorage.removeItem(KS);app.hidden=true;gate.hidden=false;return}
